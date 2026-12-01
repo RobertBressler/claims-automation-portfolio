@@ -1,0 +1,45 @@
+{
+  "document_type": "medical_bill",
+  "claim_number": "WC-2026-005547",
+  "claimant_name": "Desmond Achterberg",
+  "claimant_ssn_last4": null,
+  "employer_name": "Ironwood Municipal Transit Authority (fictional)",
+  "date_of_injury": "2026-09-03",
+  "injury_description": null,
+  "body_part": null,
+  "date_employer_notified": null,
+  "provider_name": "Ostrander Orthopaedic & Sports Medicine, P.C.",
+  "provider_npi": "1804552010",
+  "date_of_service": "2026-09-15",
+  "invoice_number": "MT 0920931",
+  "line_items": [
+    {
+      "cpt": "99204",
+      "date_of_service": "2026-09-15",
+      "units": 1,
+      "charge": "265.00"
+    },
+    {
+      "cpt": "73030",
+      "date_of_service": "2026-09-15",
+      "units": 1,
+      "charge": "88.00"
+    },
+    {
+      "cpt": "20610",
+      "date_of_service": "2026-09-15",
+      "units": 1,
+      "charge": "155.00"
+    }
+  ],
+  "total_charge": "508.00",
+  "average_weekly_wage": null,
+  "gross_wages": null,
+  "weeks_in_period": null,
+  "wage_period_amounts": [],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": []
+}

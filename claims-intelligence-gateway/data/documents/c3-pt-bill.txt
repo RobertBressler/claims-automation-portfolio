@@ -1,0 +1,11 @@
+Riverbend Physical Therapy
+Billing NPI: 2345678911
+Invoice: RPT-77310
+Patient: Tomas Lindqvist     Claim #: WC-2026-004203     Employer: Cobalt Peak Roofing Co.
+
+Date of service   Code    Service                                         Units   Charge
+06/10/2026        W7110   Supervised exercise therapy - per 15 minutes   2       $96.00
+06/10/2026        W7140   Hands-on therapy - per 15 minutes                1       $48.00
+06/12/2026        W7110   Supervised exercise therapy - per 15 minutes   2       $96.00
+
+Invoice total: $264.00

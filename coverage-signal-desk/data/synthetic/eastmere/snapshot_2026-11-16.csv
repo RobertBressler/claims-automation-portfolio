@@ -1,0 +1,18 @@
+lic_number,lic_type,lic_status,entity_type,business_name,trade_name,registry_id,phone,address,city,zip
+EM-PLB-7000,PLB,Current,Business,Jasper Plumbing Co,,EMR-600000,(201) 555-0101,5798 Mill Way,Wren Harbor,00023
+EM-ELE-7001,ELE,Current,Business,Lakeside Electrical Co,,EMR-600001,(201) 555-0150,2410 Cooper St,Ashby Point,00022
+EM-HVA-7002,HVA,Current,Business,Driftwood Comfort Systems Co,,EMR-600002,(201) 555-0104,4095 Orchard Ln,Wren Harbor,00023
+EM-CAR-7003,CAR,Current,Business,Brightwater Carpentry LLC,,EMR-600003,(201) 555-0197,8314 Quarry St,Corvale,00021
+EM-PLB-7004,PLB,Current,Business,Bramble Pembrook Plumbing LLC,,EMR-600004,(201) 555-0186,6506 Mill St,Ashby Point,00022
+EM-ELE-7005,ELE,Current,Business,Cedar Osprey Electrical Services LLC,,EMR-600005,(201) 555-0128,906 Quarry St,Corvale,00021
+EM-HVA-7006,HVA,Current,Business,Jasper Oakmont Comfort Systems Inc,,EMR-600006,(201) 555-0159,1339 Cooper St,Corvale,00021
+EM-CAR-7007,CAR,Current,Business,Pinecrest Quill Carpentry LLC,,EMR-600007,(201) 555-0170,6128 Kiln Rd,Wren Harbor,00023
+EM-PLB-7008,PLB,Current,Business,Sable Bluewater Plumbing Co,,EMR-600008,(201) 555-0117,3077 Beacon Way,Ashby Point,00022
+EM-ELE-7009,ELE,Current,Business,Stonegate Larkspur Electrical LLC,,EMR-600009,(201) 555-0180,1029 Ferry Way,Corvale,00021
+EM-HVA-7010,HVA,Current,Business,Norcross Millbrook Comfort Systems Services LLC,,EMR-600010,(201) 555-0133,1166 Beacon Way,Corvale,00021
+EM-CAR-7011,CAR,Current,Business,Foxglove Cobalt Carpentry Group Inc,,EMR-600011,(201) 555-0103,3146 Cooper St,Corvale,00021
+EM-PLB-7100,PLB,Current,Business,Silverline Elmstead Plumbing Services LLC,,EMR-600100,(201) 555-0110,5468 Foundry Ave,Corvale,00021
+EM-ELE-7101,ELE,Current,Business,Maple Stonegate Electrical Group Inc,,EMR-600101,(201) 555-0102,9407 Beacon Rd,Ashby Point,00022
+EM-HVA-7102,HVA,Current,Business,Norcross Umber Comfort Systems LLC,,EMR-600102,(201) 555-0123,1333 Mill Way,Corvale,00021
+EM-CAR-7103,CAR,Current,Business,Larkspur Pinecrest Carpentry Services LLC,,EMR-600103,(201) 555-0100,4940 Orchard Rd,Ashby Point,00022
+EM-PLB-7104,PLB,Current,Business,Copper Pinecrest Plumbing Services LLC,,EMR-600104,(201) 555-0199,1307 Cooper Ave,Wren Harbor,00023

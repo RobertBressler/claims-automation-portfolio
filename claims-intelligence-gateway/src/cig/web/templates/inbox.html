@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="cards">
+  <div class="card"><div class="n">{{ counts.get('pending_review', 0) }}</div><div>Pending review</div></div>
+  <div class="card"><div class="n">{{ counts.get('needs_info', 0) }}</div><div>Information requested</div></div>
+  <div class="card"><div class="n">{{ counts.get('approved', 0) }}</div><div>Accepted</div></div>
+  <div class="card"><div class="n">{{ counts.get('rejected', 0) }}</div><div>Rejected</div></div>
+  <div class="card"><div class="n">{{ counts.get('queued', 0) + counts.get('processing', 0) }}</div><div>In extraction</div></div>
+  <div class="card"><div class="n">{{ posting.get('delivered', 0) }}<small> / {{ posting.get('pending', 0) + posting.get('retry', 0) }} / {{ posting.get('dead', 0) }}</small></div><div>Postings delivered / pending / failed</div></div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ 'Review queue' if view == 'queue' else 'Document inbox' }}</h2>
+    {% if user %}
+    <form method="post" action="/demo/load-samples" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Load synthetic sample documents</button></form>
+    {% endif %}
+  </div>
+  {% if not rows %}
+    {% if user %}<p class="muted">No documents yet. Load the synthetic samples or upload a document below.</p>
+    {% else %}<p>Sign in (top right) as the demo adjuster or supervisor to see the inbox. This demo uses an identity selector instead of real authentication; a deployment would use the organisation's single sign-on.</p>{% endif %}
+  {% else %}
+  <table class="grid">
+    <thead><tr><th>Document</th><th>Type</th><th>Claim</th><th>Exceptions</th><th>Status</th><th>Received</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td><a href="/documents/{{ r.id }}">{{ r.id }}</a><div class="muted small">{{ r.filename }}</div></td>
+        <td>{{ DOC_TYPE_LABELS.get(r.document_type, '—') if r.document_type else '—' }}</td>
+        <td>{% if r.matched_claim %}{{ r.matched_claim }}{% elif r.claim_number %}<span class="bad-text">{{ r.claim_number }} (no match)</span>{% else %}—{% endif %}</td>
+        <td>
+          {% if r.blocking %}<span class="badge block">{{ r.blocking }} blocking</span>{% endif %}
+          {% if r.warnings %}<span class="badge warn">{{ r.warnings }} warning{{ 's' if r.warnings != 1 }}</span>{% endif %}
+          {% if r.status and not r.blocking and not r.warnings %}<span class="badge clean">clean</span>{% endif %}
+          <div class="muted small">{{ r.codes | join(', ') | replace('_', ' ') | lower }}</div>
+        </td>
+        <td><span class="status s-{{ r.status or r.doc_status }}">{{ STATUS_LABELS.get(r.status or r.doc_status, r.status or r.doc_status) }}</span></td>
+        <td class="small">{{ r.received_at[:16].replace('T', ' ') }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+
+{% if user %}
+<section class="panel">
+  <h2>Submit a document</h2>
+  <form method="post" action="/documents/upload" enctype="multipart/form-data" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <textarea name="text" rows="6" placeholder="Paste document text here (synthetic data only), or choose a .txt file below."></textarea>
+    <div class="row"><input type="file" name="file" accept=".txt,text/plain"><button>Submit for extraction</button></div>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

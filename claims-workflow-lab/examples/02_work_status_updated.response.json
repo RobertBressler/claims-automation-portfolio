@@ -1,0 +1,49 @@
+{
+  "applied_answers": [
+    {
+      "applied": true,
+      "field": "missed_work",
+      "reason": "recorded"
+    }
+  ],
+  "claim_id": "CLM-EXAMPLE0001",
+  "event_id": "evt-example-0002",
+  "handoff": null,
+  "late": false,
+  "next_action": {
+    "action": "confirm_answer",
+    "audio_ref": null,
+    "expects": "yes_no",
+    "prompt_text": "I heard that you have not missed any scheduled work time. Is that right?",
+    "question_id": "missed_work"
+  },
+  "replayed": false,
+  "routing": {
+    "open_escalations": [],
+    "route": "potentially_medical_only_pending_review",
+    "route_label": "Potentially medical-only - pending human review (no concern raised so far; not a classification)",
+    "rule_version": "2026.11.30-demo.1",
+    "signals": [
+      {
+        "category": "work_absence",
+        "context": {
+          "certainty": "stated",
+          "negated": true,
+          "subject": "caller",
+          "timing": "current"
+        },
+        "evidence": {
+          "kind": "transcript",
+          "quote": "i have not missed any work",
+          "ref": "SES-EXAMPLE0001#turn-2"
+        },
+        "outcome": "not_asserted",
+        "priority": "review",
+        "reason_code": "WORK_ABSENCE"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "session_id": "SES-EXAMPLE0001",
+  "session_state": "confirming"
+}

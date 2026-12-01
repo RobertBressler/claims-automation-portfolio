@@ -1,0 +1,25 @@
+name: claims-workflow-lab
+# Fast suite only: no speech packages or models are installed in CI.
+# Real-speech tests (./lab test-audio, ./lab scenarios) are run locally; see docs/TEST_RESULTS.md.
+on:
+  push:
+    paths: ["claims-workflow-lab/**", ".github/workflows/claims-workflow-lab.yml"]
+  pull_request:
+    paths: ["claims-workflow-lab/**", ".github/workflows/claims-workflow-lab.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: claims-workflow-lab
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86  # v5
+        with:
+          version: "0.11.15"
+      - run: uv sync --frozen
+      - run: uv run --frozen python -m pytest

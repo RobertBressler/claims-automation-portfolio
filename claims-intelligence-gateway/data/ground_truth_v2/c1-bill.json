@@ -1,0 +1,45 @@
+{
+  "document_type": "medical_bill",
+  "claim_number": "WC-2026-004117",
+  "claimant_name": "Dana R. Whitfield",
+  "claimant_ssn_last4": null,
+  "employer_name": "Granite Ridge Distribution LLC",
+  "date_of_injury": "2026-03-14",
+  "injury_description": null,
+  "body_part": null,
+  "date_employer_notified": null,
+  "provider_name": "Lakeport Urgent Care",
+  "provider_npi": "1234567893",
+  "date_of_service": "2026-03-14",
+  "invoice_number": "LUC-26-03311",
+  "line_items": [
+    {
+      "cpt": "W1203",
+      "date_of_service": "2026-03-14",
+      "units": 1,
+      "charge": "185.00"
+    },
+    {
+      "cpt": "W2100",
+      "date_of_service": "2026-03-14",
+      "units": 1,
+      "charge": "96.00"
+    },
+    {
+      "cpt": "W8885",
+      "date_of_service": "2026-03-14",
+      "units": 1,
+      "charge": "24.00"
+    }
+  ],
+  "total_charge": "305.00",
+  "average_weekly_wage": null,
+  "gross_wages": null,
+  "weeks_in_period": null,
+  "wage_period_amounts": [],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": []
+}

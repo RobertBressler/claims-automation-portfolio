@@ -1,0 +1,461 @@
+{
+  "$defs": {
+    "AppliedAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "applied",
+        "reason"
+      ],
+      "title": "AppliedAnswer",
+      "type": "object"
+    },
+    "AudioRef": {
+      "additionalProperties": false,
+      "description": "Reference to audio held outside claim JSON.",
+      "properties": {
+        "duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        },
+        "engine": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine"
+        },
+        "kind": {
+          "enum": [
+            "caller_audio_not_retained",
+            "caller_audio_retained",
+            "synthetic_fixture",
+            "synthesized_prompt"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "media_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Media Type"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "voice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voice"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "AudioRef",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "transcript",
+            "source_field",
+            "reviewer_note",
+            "question_context"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Verbatim supporting text",
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "Where it came from: 'SES-..#turn-4', a JSON pointer such as '/doi', or a reviewer id",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "HandoffRef": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "const": "local_text_chat",
+          "default": "local_text_chat",
+          "title": "Channel",
+          "type": "string"
+        },
+        "handoff_id": {
+          "title": "Handoff Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "requested",
+            "waiting",
+            "accepted",
+            "active",
+            "completed",
+            "failed",
+            "timed_out"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "handoff_id",
+        "status"
+      ],
+      "title": "HandoffRef",
+      "type": "object"
+    },
+    "NextAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "ask_question",
+            "confirm_answer",
+            "clarify_answer",
+            "repeat_question",
+            "request_human_handoff",
+            "wait_for_human",
+            "emergency_stop",
+            "pause_speech_failure",
+            "end_interview"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "audio_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AudioRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expects": {
+          "default": "answer",
+          "enum": [
+            "answer",
+            "yes_no",
+            "none"
+          ],
+          "title": "Expects",
+          "type": "string"
+        },
+        "prompt_text": {
+          "title": "Prompt Text",
+          "type": "string"
+        },
+        "question_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question Id"
+        }
+      },
+      "required": [
+        "action",
+        "prompt_text"
+      ],
+      "title": "NextAction",
+      "type": "object"
+    },
+    "RoutingResult": {
+      "additionalProperties": false,
+      "properties": {
+        "open_escalations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Escalations",
+          "type": "array"
+        },
+        "route": {
+          "enum": [
+            "potentially_medical_only_pending_review",
+            "human_review",
+            "urgent_human_review",
+            "possible_emergency"
+          ],
+          "title": "Route",
+          "type": "string"
+        },
+        "route_label": {
+          "title": "Route Label",
+          "type": "string"
+        },
+        "rule_version": {
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "signals": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Signal"
+          },
+          "title": "Signals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_version",
+        "route",
+        "route_label"
+      ],
+      "title": "RoutingResult",
+      "type": "object"
+    },
+    "Signal": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/SignalContext"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "outcome": {
+          "enum": [
+            "triggered",
+            "noted",
+            "not_asserted"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "note",
+            "review",
+            "urgent",
+            "emergency"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "reason_code": {
+          "title": "Reason Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason_code",
+        "category",
+        "priority",
+        "outcome",
+        "context",
+        "evidence"
+      ],
+      "title": "Signal",
+      "type": "object"
+    },
+    "SignalContext": {
+      "additionalProperties": false,
+      "properties": {
+        "certainty": {
+          "default": "stated",
+          "enum": [
+            "stated",
+            "suspected"
+          ],
+          "title": "Certainty",
+          "type": "string"
+        },
+        "negated": {
+          "default": false,
+          "title": "Negated",
+          "type": "boolean"
+        },
+        "subject": {
+          "default": "caller",
+          "enum": [
+            "caller",
+            "third_party"
+          ],
+          "title": "Subject",
+          "type": "string"
+        },
+        "timing": {
+          "default": "current",
+          "enum": [
+            "current",
+            "historical"
+          ],
+          "title": "Timing",
+          "type": "string"
+        }
+      },
+      "title": "SignalContext",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "applied_answers": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/AppliedAnswer"
+      },
+      "title": "Applied Answers",
+      "type": "array"
+    },
+    "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "handoff": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HandoffRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "late": {
+      "default": false,
+      "description": "Arrived after a later turn had already been processed",
+      "title": "Late",
+      "type": "boolean"
+    },
+    "next_action": {
+      "$ref": "#/$defs/NextAction"
+    },
+    "replayed": {
+      "default": false,
+      "title": "Replayed",
+      "type": "boolean"
+    },
+    "routing": {
+      "$ref": "#/$defs/RoutingResult"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "session_state": {
+      "title": "Session State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "session_id",
+    "claim_id",
+    "routing",
+    "next_action",
+    "session_state"
+  ],
+  "title": "EventResult",
+  "type": "object"
+}

@@ -1,0 +1,36 @@
+{
+  "event_id": "evt-example-0003",
+  "event_type": "caller_control",
+  "occurred_at": "2026-11-30T15:00:03Z",
+  "payload": {
+    "control": "yes",
+    "question_id": "missed_work",
+    "transcript": {
+      "audio_ref": {
+        "duration_ms": 2100,
+        "kind": "caller_audio_not_retained",
+        "media_type": "audio/webm",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "input_mode": "microphone",
+      "stt": {
+        "avg_logprob": -0.21,
+        "engine": "faster-whisper",
+        "low_probability_words": [],
+        "model": "faster-whisper small.en int8 cpu",
+        "no_speech_prob": 0.01,
+        "uncertain": false
+      },
+      "text": "Yes, that's right."
+    }
+  },
+  "schema_version": "1.0",
+  "session_id": "SES-EXAMPLE0001",
+  "source": {
+    "component": "voice-gateway",
+    "interpreter": "deterministic-patterns 1",
+    "stt_model": "faster-whisper small.en int8 cpu",
+    "version": "0.1.0"
+  },
+  "turn_seq": 3
+}

@@ -1,0 +1,17 @@
+# Optional (Linux): let the Claims Intelligence Gateway use a model server running on this computer,
+# e.g. llama.cpp started with `cd claims-intelligence-gateway && ./cig model-fetch && ./cig model-start`
+# (listens on 127.0.0.1:18080), or any other OpenAI-compatible server - change CIG_LLM_BASE_URL.
+#   docker compose -f docker-compose.yml -f docker-compose.local-llm.yml up -d
+# The gateway container joins the host network so it can reach 127.0.0.1; it still listens on 127.0.0.1 only.
+# Docker Desktop (macOS/Windows): instead set CIG_LLM_BASE_URL=http://host.docker.internal:<port>/v1 in
+# claims-intelligence-gateway/.env (not tested by the author).
+services:
+  claims-intelligence-gateway:
+    network_mode: host
+    ports: !reset []
+    extra_hosts: !reset []
+    environment:
+      CIG_BIND_HOST: 127.0.0.1
+      CIG_LLM_PROVIDER: openai_compatible
+      CIG_LLM_BASE_URL: http://127.0.0.1:18080/v1
+      CIG_LLM_MODEL: qwen2.5-7b-instruct-q4_k_m

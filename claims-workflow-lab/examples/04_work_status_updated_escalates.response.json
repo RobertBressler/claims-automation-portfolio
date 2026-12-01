@@ -1,0 +1,55 @@
+{
+  "applied_answers": [
+    {
+      "applied": true,
+      "field": "paid_leave_used",
+      "reason": "recorded"
+    }
+  ],
+  "claim_id": "CLM-EXAMPLE0001",
+  "event_id": "evt-example-0004",
+  "handoff": {
+    "channel": "local_text_chat",
+    "handoff_id": "HO-EXAMPLE0001",
+    "status": "waiting"
+  },
+  "late": false,
+  "next_action": {
+    "action": "request_human_handoff",
+    "audio_ref": null,
+    "expects": "none",
+    "prompt_text": "I'm pausing the automated questions so a person can help with this. I have asked for a staff member to join by text chat. Please stay on this page.",
+    "question_id": null
+  },
+  "replayed": false,
+  "routing": {
+    "open_escalations": [
+      "ABSENCE_WITH_CONTINUED_PAY"
+    ],
+    "route": "human_review",
+    "route_label": "Human review required",
+    "rule_version": "2026.11.30-demo.1",
+    "signals": [
+      {
+        "category": "absence_despite_continued_pay",
+        "context": {
+          "certainty": "stated",
+          "negated": false,
+          "subject": "caller",
+          "timing": "current"
+        },
+        "evidence": {
+          "kind": "transcript",
+          "quote": "actually i am using vacation days this week",
+          "ref": "SES-EXAMPLE0001#turn-4"
+        },
+        "outcome": "triggered",
+        "priority": "review",
+        "reason_code": "ABSENCE_WITH_CONTINUED_PAY"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "session_id": "SES-EXAMPLE0001",
+  "session_state": "paused_escalated"
+}

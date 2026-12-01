@@ -1,0 +1,42 @@
+{
+  "schema": "harbor.fnol/2",
+  "meta": {
+    "submissionId": "HT-88977",
+    "submittedAt": "2026-11-05T14:15:00Z"
+  },
+  "employer": {
+    "legalName": "Redfern Roofing",
+    "policy": {
+      "number": "WC-SIM-10140"
+    },
+    "jurisdiction": "FL"
+  },
+  "employee": {
+    "fullName": "Fictional, Morgan"
+  },
+  "injury": {
+    "occurred": {
+      "year": 2026,
+      "month": 10,
+      "day": null
+    },
+    "reportedToEmployer": "2026-11-02",
+    "narrative": "Wrist pain after a week of tear-off work",
+    "bodyParts": [
+      "left wrist"
+    ],
+    "description": "soreness"
+  },
+  "treatment": {
+    "received": false,
+    "setting": "none"
+  },
+  "work": {
+    "lostTime": "no",
+    "restrictions": {
+      "present": false,
+      "notes": ""
+    },
+    "reducedSchedule": "unknown"
+  }
+}

@@ -1,0 +1,16 @@
+ITEMIZED BILL FOR SERVICES
+Westmark Orthopedic Associates
+NPI: 2345678918
+Statement #: WOA-120577
+
+Patient: Tomas Lindqvist
+Claim Number: WC-2026-004203
+Employer: Cobalt Peak Roofing Co.
+Date of Injury: 05/19/2026
+
+DOS          Code    Description                                   Units   Amount
+05/20/2026   W1204   New patient clinic visit - extended           1       $265.00
+05/20/2026   W5600   Wrist fracture care without surgery           1       $640.00
+05/20/2026   W5075   Forearm cast application                      1       $145.00
+
+TOTAL: $1,050.00

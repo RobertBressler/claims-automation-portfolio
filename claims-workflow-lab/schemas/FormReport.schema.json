@@ -1,0 +1,238 @@
+{
+  "additionalProperties": false,
+  "description": "Report typed into the workbench form or posted as JSON. Blank means\n'not provided'; the literal string 'unknown' means the reporter does not know.",
+  "properties": {
+    "body_part": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Body Part"
+    },
+    "claimant_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Claimant Name"
+    },
+    "date_of_injury": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "ISO date preferred; free text is preserved and flagged",
+      "title": "Date Of Injury"
+    },
+    "date_reported": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Date Reported"
+    },
+    "employer_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Employer Name"
+    },
+    "incident_description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Incident Description"
+    },
+    "injury_description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Injury Description"
+    },
+    "jurisdiction_state": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Jurisdiction State"
+    },
+    "missed_work": {
+      "anyOf": [
+        {
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            ""
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Missed Work"
+    },
+    "outstanding_information": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Outstanding Information"
+    },
+    "policy_number": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Policy Number"
+    },
+    "reduced_hours": {
+      "anyOf": [
+        {
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            ""
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reduced Hours"
+    },
+    "restrictions": {
+      "anyOf": [
+        {
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            ""
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Restrictions"
+    },
+    "restrictions_detail": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Restrictions Detail"
+    },
+    "source_record_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Caller-supplied reference; generated when absent",
+      "title": "Source Record Id"
+    },
+    "treatment_level": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Treatment Level"
+    },
+    "treatment_received": {
+      "anyOf": [
+        {
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            ""
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Treatment Received"
+    }
+  },
+  "title": "FormReport",
+  "type": "object"
+}

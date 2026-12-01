@@ -1,0 +1,29 @@
+EMPLOYER'S FIRST REPORT OF INJURY OR ILLNESS
+State of Westmark - Workers' Compensation (fictional jurisdiction)
+Insurer: Harborline Mutual Insurance Company (fictional)
+Carrier Claim No. (assigned at first notice of loss): WC-2026-004117
+
+SECTION A - EMPLOYEE
+Employee Name: Dana R. Whitfield
+SSN: 987-65-4321
+Date of Birth: 08/22/1988
+Address: 1180 Ferris Lane, Lakeport, WM 55018
+Occupation: Warehouse Associate
+Date of Hire: 02/03/2021
+
+SECTION B - EMPLOYER
+Employer Name: Granite Ridge Distribution LLC
+Employer Address: 400 Industrial Parkway, Lakeport, WM 55020
+Employer Contact: Shift Supervisor, (555) 010-4471
+
+SECTION C - INJURY
+Date of Injury: 03/14/2026          Time of Injury: 10:40 AM
+Date Employer Notified: 03/14/2026
+Place of Injury: Dock 3, receiving area
+Description of Injury: Employee was lifting a 50 lb carton from a pallet to a conveyor and felt a sharp pain in the lower back.
+Part of Body Injured: Lower back (lumbar)
+Nature of Injury: Strain
+Lost Time Beyond Shift: Yes
+Initial Treatment: Lakeport Urgent Care
+
+Prepared by: Human Resources, Granite Ridge Distribution LLC     Date Prepared: 03/15/2026

@@ -1,0 +1,7 @@
+# DEMO sign-in for the local staff workbench. These are fictional people and the
+# PINs are deliberately public demo values - this is not an authentication system
+# and must not be reused for anything real. The point is that every review action
+# is attributed to a named reviewer and enforced on the server.
+reviewers:
+  - {id: r.alvarez, name: "Rosa Alvarez (fictional)", role: "Claims intake reviewer", demo_pin: "demo-1234"}
+  - {id: t.okafor, name: "Tunde Okafor (fictional)", role: "Senior adjuster", demo_pin: "demo-5678"}

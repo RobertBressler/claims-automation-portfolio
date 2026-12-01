@@ -1,0 +1,29 @@
+{
+  "document_type": "correspondence",
+  "claim_number": "WC-2026-005547",
+  "claimant_name": "Desmond Achterberg",
+  "claimant_ssn_last4": null,
+  "employer_name": "Ironwood Municipal Transit Authority (fictional)",
+  "date_of_injury": "2026-09-03",
+  "injury_description": "A wheelchair ramp he was stowing on his bus jammed and jerked his arm",
+  "body_part": "Right shoulder",
+  "date_employer_notified": null,
+  "provider_name": null,
+  "provider_npi": null,
+  "date_of_service": null,
+  "invoice_number": null,
+  "line_items": [],
+  "total_charge": null,
+  "average_weekly_wage": null,
+  "gross_wages": null,
+  "weeks_in_period": null,
+  "wage_period_amounts": [],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": [
+    "Complete copy of the claim file, including all recorded statements, wage records and medical reports",
+    "Written confirmation of the compensation rate being paid"
+  ]
+}

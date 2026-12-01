@@ -1,0 +1,111 @@
+{
+  "synthetic": true,
+  "notice": "Every name, number, address and identifier in this directory is fictional.",
+  "seed": 20261130,
+  "demo_cohort_date": "2026-11-30",
+  "expected": {
+    "nb_new": [
+      "Granite Plumbing Group Inc",
+      "Norcross Electric Inc",
+      "Cedar Air & Heat Inc",
+      "Larkspur Roofing LLC",
+      "Meadowlark Plumbing Co",
+      "Juniper Electric Co",
+      "Ironwood Air & Heat Group Inc",
+      "Northstar Roofing Co",
+      "Quill Plumbing LLC",
+      "Harbor Electric Group Inc",
+      "Silverline Air & Heat Co",
+      "Bluewater Roofing LLC",
+      "Westbrook Plumbing LLC",
+      "Sable Electric Services LLC",
+      "Alder Air & Heat Services LLC",
+      "Vale Roofing Services LLC",
+      "Summit Plumbing Group Inc",
+      "Bramble Electric Co",
+      "Cobalt Air & Heat Co",
+      "Stonegate Roofing Co"
+    ],
+    "rejected_renewal": [
+      "Foxglove Plumbing Group Inc",
+      "Dunmore Electric LLC",
+      "Umber Air & Heat Inc",
+      "Millbrook Roofing Co",
+      "Fairhaven Plumbing Inc",
+      "Keystone Electric Services LLC"
+    ],
+    "rejected_reinstated": [
+      "Redfern Plumbing LLC",
+      "Osprey Electric LLC",
+      "Kestrel Air & Heat Inc"
+    ],
+    "rejected_individual": [
+      "Pembrook J. Example",
+      "Inkwell J. Example",
+      "Linden J. Example",
+      "Thistle J. Example"
+    ],
+    "rejected_applicant": [
+      "Oakmont Plumbing Co",
+      "Elmstead Electric Co"
+    ],
+    "rejected_lane": [
+      "Ridge Builders LLC"
+    ],
+    "outside_window": [
+      "Pinecrest Plumbing Group Inc"
+    ],
+    "no_phone": [
+      "Maple Electric LLC"
+    ],
+    "do_not_contact": [
+      "Glenrock Roofing Services LLC"
+    ],
+    "multi_credential": [
+      "Copper Plumbing & Mechanical LLC",
+      "Copper Plumbing & Mechanical LLC"
+    ],
+    "identity_review": [
+      "Rowan Electric LLC"
+    ],
+    "em_new_first_seen_2026-11-16": [
+      "Silverline Elmstead Plumbing Services LLC",
+      "Maple Stonegate Electrical Group Inc",
+      "Norcross Umber Comfort Systems LLC",
+      "Larkspur Pinecrest Carpentry Services LLC",
+      "Copper Pinecrest Plumbing Services LLC"
+    ],
+    "em_new_first_seen_2026-11-23": [
+      "Harbor Brightwater Plumbing Inc",
+      "Ironwood Keystone Electrical Co",
+      "Millbrook Meadowlark Comfort Systems Group Inc",
+      "Thistle Juniper Carpentry Co",
+      "\u00c3\u0089toile Fine Carpentry LLC"
+    ],
+    "covered": [
+      "Cedar Air & Heat Inc",
+      "Larkspur Roofing LLC",
+      "Meadowlark Plumbing Co",
+      "Juniper Electric Co",
+      "Ironwood Air & Heat Group Inc",
+      "Northstar Roofing Co",
+      "Quill Plumbing LLC",
+      "Silverline Elmstead Plumbing Services LLC",
+      "Maple Stonegate Electrical Group Inc"
+    ],
+    "lapsed": [
+      "Harbor Electric Group Inc",
+      "Silverline Air & Heat Co",
+      "Bluewater Roofing LLC",
+      "Sable Electric Services LLC (late cancellation filing)"
+    ],
+    "no_record_old_policy": [
+      "Westbrook Plumbing LLC"
+    ],
+    "exempt_officers_only": [
+      "Alder Air & Heat Services LLC",
+      "Vale Roofing Services LLC",
+      "Norcross Umber Comfort Systems LLC"
+    ]
+  }
+}

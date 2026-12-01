@@ -1,0 +1,571 @@
+{
+  "$defs": {
+    "AudioRef": {
+      "additionalProperties": false,
+      "description": "Reference to audio held outside claim JSON.",
+      "properties": {
+        "duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        },
+        "engine": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine"
+        },
+        "kind": {
+          "enum": [
+            "caller_audio_not_retained",
+            "caller_audio_retained",
+            "synthetic_fixture",
+            "synthesized_prompt"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "media_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Media Type"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "voice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voice"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "AudioRef",
+      "type": "object"
+    },
+    "Clarification": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "topic": {
+          "enum": [
+            "work_capacity",
+            "contradiction",
+            "date"
+          ],
+          "title": "Topic",
+          "type": "string"
+        }
+      },
+      "required": [
+        "topic",
+        "reason",
+        "evidence"
+      ],
+      "title": "Clarification",
+      "type": "object"
+    },
+    "ComponentVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "examples": [
+            "voice-gateway"
+          ],
+          "title": "Component",
+          "type": "string"
+        },
+        "interpreter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "deterministic-patterns 1"
+          ],
+          "title": "Interpreter"
+        },
+        "stt_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "faster-whisper small.en int8"
+          ],
+          "title": "Stt Model"
+        },
+        "version": {
+          "examples": [
+            "0.1.0"
+          ],
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "version"
+      ],
+      "title": "ComponentVersion",
+      "type": "object"
+    },
+    "EventPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "answers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtractedAnswer"
+          },
+          "title": "Answers",
+          "type": "array"
+        },
+        "clarifications": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Clarification"
+          },
+          "title": "Clarifications",
+          "type": "array"
+        },
+        "control": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no",
+                "repeat"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Control"
+        },
+        "failure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Failure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "interrupted_prompt": {
+          "default": false,
+          "description": "Caller started speaking while a prompt was playing",
+          "title": "Interrupted Prompt",
+          "type": "boolean"
+        },
+        "question_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The question the caller was answering",
+          "title": "Question Id"
+        },
+        "transcript": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Transcript"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "EventPayload",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "transcript",
+            "source_field",
+            "reviewer_note",
+            "question_context"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Verbatim supporting text",
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "Where it came from: 'SES-..#turn-4', a JSON pointer such as '/doi', or a reviewer id",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ExtractedAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "certainty": {
+          "default": "stated",
+          "enum": [
+            "stated",
+            "uncertain"
+          ],
+          "title": "Certainty",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "field": {
+          "enum": [
+            "claimant_name",
+            "employer_name",
+            "policy_number",
+            "jurisdiction_state",
+            "date_of_injury",
+            "date_reported",
+            "incident_description",
+            "body_part",
+            "injury_description",
+            "treatment_received",
+            "treatment_level",
+            "missed_work",
+            "able_to_work",
+            "paid_leave_used",
+            "reduced_hours",
+            "restrictions",
+            "restrictions_detail",
+            "modified_duty_available",
+            "outstanding_information"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "state": {
+          "enum": [
+            "known",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "value": {
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "state",
+        "evidence"
+      ],
+      "title": "ExtractedAnswer",
+      "type": "object"
+    },
+    "Failure": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "title": "Error",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "speech_to_text",
+            "interpretation",
+            "audio_decode"
+          ],
+          "title": "Stage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "error"
+      ],
+      "title": "Failure",
+      "type": "object"
+    },
+    "SttInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "avg_logprob": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reported by the recogniser; not a calibrated confidence",
+          "title": "Avg Logprob"
+        },
+        "engine": {
+          "title": "Engine",
+          "type": "string"
+        },
+        "low_probability_words": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Low Probability Words",
+          "type": "array"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "no_speech_prob": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "No Speech Prob"
+        },
+        "uncertain": {
+          "default": false,
+          "description": "True when the recogniser's own thresholds flag the result",
+          "title": "Uncertain",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "engine",
+        "model"
+      ],
+      "title": "SttInfo",
+      "type": "object"
+    },
+    "Transcript": {
+      "additionalProperties": false,
+      "properties": {
+        "audio_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AudioRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "input_mode": {
+          "enum": [
+            "microphone",
+            "fixture_audio",
+            "text_fallback",
+            "api"
+          ],
+          "title": "Input Mode",
+          "type": "string"
+        },
+        "stt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SttInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "input_mode"
+      ],
+      "title": "Transcript",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "maxLength": 80,
+      "minLength": 8,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "work_status_updated",
+        "claim_facts_updated",
+        "caller_control",
+        "utterance_captured",
+        "silence_detected",
+        "speech_failed"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "payload": {
+      "$ref": "#/$defs/EventPayload"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/ComponentVersion"
+    },
+    "turn_seq": {
+      "description": "Order of the caller turn in the session, assigned by the sender",
+      "minimum": 1,
+      "title": "Turn Seq",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "event_id",
+    "session_id",
+    "event_type",
+    "turn_seq",
+    "occurred_at",
+    "source",
+    "payload"
+  ],
+  "title": "EventEnvelope",
+  "type": "object"
+}

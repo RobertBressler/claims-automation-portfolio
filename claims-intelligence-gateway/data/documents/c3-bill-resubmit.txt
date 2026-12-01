@@ -1,0 +1,10 @@
+*** RESUBMISSION - SECOND REQUEST ***
+Westmark Orthopedic Associates (NPI 2345678918)
+Re: Statement WOA-120577   Patient: Tomas Lindqvist   WC Claim WC-2026-004203
+Employer: Cobalt Peak Roofing Co.   Injury date 05/19/2026
+
+Services on 05/20/2026:
+  W1204  New patient clinic visit - extended ..... $265.00
+  W5600  Wrist fracture care without surgery ..... $640.00
+  W5075  Forearm cast application ................ $145.00
+Balance due: $1,050.00  (no payment received to date)

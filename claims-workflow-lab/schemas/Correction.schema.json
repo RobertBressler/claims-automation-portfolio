@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "field": {
+      "enum": [
+        "claimant_name",
+        "employer_name",
+        "policy_number",
+        "jurisdiction_state",
+        "date_of_injury",
+        "date_reported",
+        "incident_description",
+        "body_part",
+        "injury_description",
+        "treatment_received",
+        "treatment_level",
+        "missed_work",
+        "able_to_work",
+        "paid_leave_used",
+        "reduced_hours",
+        "restrictions",
+        "restrictions_detail",
+        "modified_duty_available",
+        "outstanding_information"
+      ],
+      "title": "Field",
+      "type": "string"
+    },
+    "note": {
+      "description": "Why the reviewer changed or accepted this",
+      "minLength": 3,
+      "title": "Note",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "known",
+        "unknown"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "value": {
+      "default": null,
+      "title": "Value"
+    }
+  },
+  "required": [
+    "field",
+    "state",
+    "note"
+  ],
+  "title": "Correction",
+  "type": "object"
+}

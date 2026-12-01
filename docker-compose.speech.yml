@@ -1,0 +1,19 @@
+# Optional: Claims Workflow Lab with local speech-to-text / text-to-speech (CPU).
+# 1. Download the models once on the host:   cd claims-workflow-lab && ./lab setup    (~0.5 GB, needs internet)
+# 2. docker compose -f docker-compose.yml -f docker-compose.speech.yml up -d --build
+# The models folder is mounted read-only; nothing is downloaded inside the container.
+# The browser microphone needs a secure origin: http://127.0.0.1 counts as one in Chrome and Firefox.
+# Licence note: this image contains GPL-licensed speech components - see THIRD_PARTY_NOTICES.md; do not publish it.
+services:
+  claims-workflow-lab:
+    build:
+      context: ./claims-workflow-lab
+      args: {SPEECH: "1"}
+    image: claims-portfolio-claims-workflow-lab:speech
+    tmpfs: !override ["/tmp:exec"]        # the speech library unpacks and loads a shared library from /tmp
+    environment:
+      CLAIMS_LAB_SPEECH: auto
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - cwl-data:/data
+      - ./claims-workflow-lab/var/models:/data/models:ro

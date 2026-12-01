@@ -1,0 +1,7 @@
+# Only needed if `docker compose up` fails with "all predefined address pools have been fully subnetted".
+#   docker compose -f docker-compose.yml -f docker-compose.subnet.yml up -d --build
+# Change the subnet if it is already used on your machine.
+networks:
+  default:
+    ipam:
+      config: [{subnet: 10.83.50.0/24}]

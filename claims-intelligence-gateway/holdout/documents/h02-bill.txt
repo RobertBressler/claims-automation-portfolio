@@ -1,0 +1,23 @@
+OSTRANDER ORTHOPAEDIC & SPORTS MEDICINE, P.C.
+2200 Vantage Loop, Suite 310, Ostrander, WM 55142     Tel (555) 010-0177
+STATEMENT OF SERVICES - WORKERS' COMPENSATION
+(Synthetic demonstration document)
+
+Statement no.: MT-0920931                  Statement date: 09/22/2026
+Rendering provider: Imani Vasquez-Thorne, MD
+Group NPI: 1804552010                      Tax ID: 00-0000000
+
+BILL TO: Harborline Mutual Insurance Company (fictional), Claims Center
+PATIENT: Achterberg, Desmond               ACCT: 77-20418
+EMPLOYER: Ironwood Municipal Transit Authority (fictional)
+CLAIM: WC-2026-005547                      DATE OF INJURY: 09/03/2026
+DX: S43.401A  Sprain of right shoulder joint, initial encounter
+
+DOS        CODE    MOD  DESCRIPTION                               QTY   AMOUNT
+09/15/26   99204        New patient visit, moderate complexity     1     265.00
+09/15/26   73030   RT   X-ray shoulder, minimum 2 views            1      88.00
+09/15/26   20610   RT   Injection, major joint                     1     155.00
+                                                    TOTAL CHARGES       508.00
+                                                    PAYMENTS/ADJ.         0.00
+                                                    BALANCE DUE         508.00
+Payment terms: per West Meridian (fictional) workers' compensation fee schedule.

@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "accept_fact_id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Accept Fact Id"
+    },
+    "note": {
+      "minLength": 3,
+      "title": "Note",
+      "type": "string"
+    },
+    "state": {
+      "anyOf": [
+        {
+          "enum": [
+            "known",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "State"
+    },
+    "value": {
+      "default": null,
+      "title": "Value"
+    }
+  },
+  "required": [
+    "note"
+  ],
+  "title": "ResolveDiscrepancy",
+  "type": "object"
+}

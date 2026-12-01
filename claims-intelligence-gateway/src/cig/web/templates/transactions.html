@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="panel">
+  <h2>Outbound postings (gateway outbox)</h2>
+  <p class="small muted">Each approval creates exactly one posting with a fixed idempotency key. Failed deliveries retry with exponential backoff (2, 4, 8, 16 s) and move to “dead” after 5 attempts. Because the key never changes, a retry after a lost response returns the original receipt instead of creating a duplicate.</p>
+  {% if not rows %}<p class="muted">No approvals yet.</p>{% else %}
+  <table class="grid">
+    <thead><tr><th>#</th><th>Document</th><th>Claim</th><th>Status</th><th>Attempts</th><th>Receipt</th><th>Last error</th><th></th></tr></thead>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td><td><a href="/documents/{{ r.document_id }}">{{ r.document_id }}</a></td><td>{{ r.claim_number }}</td>
+      <td><span class="status s-{{ r.status }}">{{ r.status }}</span></td><td>{{ r.attempts }}</td>
+      <td class="small">{% if r.receipt %}{% set rc = r.receipt | fromjson %}{{ rc.transaction_id }}{% if rc.idempotent_replay %} <span class="badge warn">replayed</span>{% endif %}{% endif %}</td>
+      <td class="small bad-text">{{ r.last_error or '' }}</td>
+      <td>{% if r.status == 'dead' and user %}<form method="post" action="/transactions/{{ r.id }}/requeue"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Re-queue</button></form>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</section>
+
+<div class="split">
+<section class="panel">
+  <h2>Simulated claims system · received postings</h2>
+  <p class="small muted">What the fictional downstream system holds. One row per idempotency key, however many times the gateway retried.</p>
+  {% if not postings %}<p class="muted">Nothing posted yet.</p>{% else %}
+  <table class="grid small">
+    <thead><tr><th>Transaction</th><th>Claim</th><th>Document</th><th>Approved by</th><th>Received</th></tr></thead>
+    {% for p in postings %}<tr><td>{{ p.transaction_id }}</td><td>{{ p.claim_number }}</td><td>{{ p.body.document_id }} ({{ p.body.document_type }})</td><td>{{ p.body.approved_by }}</td><td>{{ p.received_at[11:19] }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+</section>
+<section class="panel">
+  <h2>Failure injection (demo)</h2>
+  <p class="small">Current: <strong>{{ fault.mode if fault.remaining else 'normal' }}</strong>{% if fault.remaining %} for the next {{ fault.remaining }} posting(s){% endif %}</p>
+  {% if user %}
+  <form method="post" action="/transactions/faults" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <select name="mode">
+      <option value="error_503">Service unavailable (503) — nothing recorded</option>
+      <option value="lose_response">Lost response — recorded, but the reply never arrives</option>
+      <option value="timeout">Slow reply — recorded, client times out</option>
+      <option value="">Normal</option>
+    </select>
+    <label class="small">For the next <input type="number" name="count" value="2" min="1" max="10" style="width:4em"> posting attempt(s)</label>
+    <button>Apply</button>
+  </form>
+  <p class="small muted">Try “lost response” then approve a document: the first attempt fails, the retry gets the original receipt, and the claims system still has one posting.</p>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

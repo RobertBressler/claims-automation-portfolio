@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "disposition": {
+      "enum": [
+        "handled_by_staff",
+        "resume_automation_approved",
+        "no_action_needed"
+      ],
+      "title": "Disposition",
+      "type": "string"
+    },
+    "note": {
+      "minLength": 3,
+      "title": "Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "disposition",
+    "note"
+  ],
+  "title": "Disposition",
+  "type": "object"
+}

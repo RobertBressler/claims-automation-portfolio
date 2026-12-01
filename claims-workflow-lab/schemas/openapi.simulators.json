@@ -1,0 +1,350 @@
+{
+  "components": {
+    "schemas": {
+      "Control": {
+        "additionalProperties": false,
+        "properties": {
+          "claims_mode": {
+            "default": "ok",
+            "enum": [
+              "ok",
+              "down",
+              "timeout",
+              "accept_then_drop"
+            ],
+            "title": "Claims Mode",
+            "type": "string"
+          },
+          "fault_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Apply claims_mode to this many requests, then revert to ok. None = until changed",
+            "title": "Fault Count"
+          },
+          "hang_seconds": {
+            "default": 8.0,
+            "title": "Hang Seconds",
+            "type": "number"
+          },
+          "policy_mode": {
+            "default": "ok",
+            "enum": [
+              "ok",
+              "unavailable",
+              "slow"
+            ],
+            "title": "Policy Mode",
+            "type": "string"
+          }
+        },
+        "title": "Control",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Project-local stand-ins for a policy lookup API and a downstream claims system. Fictional data only. Not a real carrier interface.",
+    "title": "Claims Workflow Lab - SIMULATED external systems",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/sim/claims-system/v1/fnol": {
+      "get": {
+        "operationId": "list_received_sim_claims_system_v1_fnol_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Received",
+        "tags": [
+          "simulated claims system"
+        ]
+      },
+      "post": {
+        "operationId": "receive_sim_claims_system_v1_fnol_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": true,
+            "schema": {
+              "minLength": 8,
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Receive",
+        "tags": [
+          "simulated claims system"
+        ]
+      }
+    },
+    "/sim/control": {
+      "get": {
+        "operationId": "read_control_sim_control_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Control"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Read Control",
+        "tags": [
+          "fault injection"
+        ]
+      },
+      "post": {
+        "operationId": "write_control_sim_control_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Control"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Control"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Write Control",
+        "tags": [
+          "fault injection"
+        ]
+      }
+    },
+    "/sim/health": {
+      "get": {
+        "operationId": "health_sim_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/sim/policy/v1/policies/search": {
+      "get": {
+        "operationId": "search_sim_policy_v1_policies_search_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "employer_name",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Employer Name"
+            }
+          },
+          {
+            "in": "query",
+            "name": "policy_number",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Policy Number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search",
+        "tags": [
+          "simulated policy API"
+        ]
+      }
+    },
+    "/sim/request-log": {
+      "get": {
+        "operationId": "request_log_sim_request_log_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request Log",
+        "tags": [
+          "fault injection"
+        ]
+      }
+    }
+  }
+}

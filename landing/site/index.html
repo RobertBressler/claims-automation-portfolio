@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Claims Technology Portfolio</title>
+<style>
+:root{--ink:#1d2733;--muted:#5d6b7a;--line:#dde3ea;--brand:#1f4e79;--bg:#f4f6f8;--panel:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#e6ebf0;--muted:#a3b0bd;--line:#2c3742;--brand:#7fb0e0;--bg:#12181e;--panel:#1a222b}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:960px;margin:0 auto;padding:32px 16px}h1{font-size:26px;margin:0 0 6px}p.lead{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{font-size:17px;margin:0 0 6px}.card p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card a{display:inline-block;margin:0 12px 6px 0;color:var(--brand);font-weight:600;text-decoration:none}
+.card a:hover{text-decoration:underline}footer{margin-top:28px;color:var(--muted);font-size:13px}code{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Claims Technology Portfolio</h1>
+<p class="lead">Developed by Robert Bressler, an insurance professional with 16 years of workers’ compensation claims experience and a technical focus on software development, systems integration, and intelligent workflow automation.</p>
+<p class="lead">All data shown is synthetic - every person, employer, carrier and claim is fictional.</p>
+<div class="grid">
+  <section class="card">
+    <h2>Coverage Signal Desk</h2>
+    <p>Business rules over synthetic licensing data produce an explainable coverage-verification queue. Command-line tool and local API; this page shows the output of its end-to-end demo run at container start.</p>
+    <a href="/coverage-signal-desk/demo-output.txt">Demo output</a>
+    <a href="/coverage-signal-desk/verification-queue.csv">Verification queue (CSV)</a>
+    <a href="http://127.0.0.1:8701/health">API health</a>
+  </section>
+  <section class="card">
+    <h2>Claims Workflow Lab</h2>
+    <p>Structured first-notice intake and an interview workflow with medical-only and lost-time routing, human approval and structured export. Runs in text-only mode here.</p>
+    <a href="http://127.0.0.1:8741/">Open the lab</a>
+    <a href="http://127.0.0.1:8741/workbench">Intake workbench</a>
+  </section>
+  <section class="card">
+    <h2>Claims Intelligence Gateway</h2>
+    <p>LLM extraction of claim documents with quoted evidence, deterministic checks, an adjuster review queue and a guarded claims-system integration. Mock mode unless an API key is configured.</p>
+    <a href="http://127.0.0.1:8765/">Open the gateway</a>
+  </section>
+</div>
+<footer>All data is synthetic. These are portfolio demonstrations, not commercial products. Services listen on this computer only (127.0.0.1). Stop everything with <code>docker compose down</code>.</footer>
+</main>
+</body>
+</html>

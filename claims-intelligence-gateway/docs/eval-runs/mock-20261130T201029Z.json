@@ -1,0 +1,646 @@
+{
+  "provider": "mock",
+  "model": "mock-heuristic (not a language model)",
+  "is_live": false,
+  "reproducibility": {
+    "prompt_sha256": "208ec30a07637d73",
+    "schema_sha256": "6c49efb5e40bb19b",
+    "temperature": 0,
+    "max_tokens": null,
+    "cpu_count": 24,
+    "git_commit": "26e83e1",
+    "git_dirty": false
+  },
+  "run_at": "2026-11-30T20:10:29+00:00",
+  "as_of": "2026-11-30",
+  "machine": "Linux x86_64",
+  "total_seconds": 0.6,
+  "summary": {
+    "documents": 25,
+    "documents_sent_to_model": 23,
+    "document_type_accuracy": 1.0,
+    "field_precision": 1.0,
+    "field_precision_ci95": [
+      0.975,
+      1.0
+    ],
+    "field_recall": 0.858,
+    "field_recall_ci95": [
+      0.799,
+      0.902
+    ],
+    "text_fields_correct_only_at_lenient_threshold": 0,
+    "fields_correctly_left_empty": 284,
+    "fields_correct": 151,
+    "fields_wrong_accepted": 0,
+    "fields_fabricated_accepted": 0,
+    "fields_missed": 25,
+    "fields_withheld_by_evidence_check": 0,
+    "withheld_that_were_wrong": 0,
+    "withheld_that_were_correct": 0,
+    "fabrications_withheld": 0,
+    "line_item_precision": 1.0,
+    "line_item_recall": 0.85,
+    "first_attempt_schema_valid": 1.0,
+    "extraction_failures": 0,
+    "exception_sets_exact": "18/25",
+    "expected_exceptions_raised": 0.905,
+    "unexpected_exceptions": 7,
+    "median_seconds_per_document": 0.02
+  },
+  "fields": {
+    "document_type": {
+      "correct": 23
+    },
+    "claim_number": {
+      "correct": 22,
+      "true_absent": 1
+    },
+    "claimant_name": {
+      "correct": 21,
+      "missed": 1,
+      "true_absent": 1
+    },
+    "claimant_ssn_last4": {
+      "correct": 5,
+      "true_absent": 18
+    },
+    "employer_name": {
+      "correct": 20,
+      "missed": 2,
+      "true_absent": 1
+    },
+    "date_of_injury": {
+      "correct": 16,
+      "true_absent": 5,
+      "missed": 2
+    },
+    "injury_description": {
+      "correct": 5,
+      "true_absent": 18
+    },
+    "body_part": {
+      "correct": 4,
+      "true_absent": 19
+    },
+    "date_employer_notified": {
+      "correct": 4,
+      "true_absent": 19
+    },
+    "provider_name": {
+      "true_absent": 11,
+      "correct": 2,
+      "missed": 10
+    },
+    "provider_npi": {
+      "true_absent": 12,
+      "correct": 11
+    },
+    "date_of_service": {
+      "true_absent": 11,
+      "correct": 11,
+      "missed": 1
+    },
+    "invoice_number": {
+      "true_absent": 16,
+      "correct": 6,
+      "missed": 1
+    },
+    "total_charge": {
+      "true_absent": 16,
+      "correct": 6,
+      "missed": 1
+    },
+    "average_weekly_wage": {
+      "true_absent": 21,
+      "correct": 2
+    },
+    "gross_wages": {
+      "true_absent": 21,
+      "correct": 2
+    },
+    "weeks_in_period": {
+      "true_absent": 21,
+      "missed": 1,
+      "correct": 1
+    },
+    "work_status": {
+      "true_absent": 18,
+      "correct": 5
+    },
+    "restrictions": {
+      "true_absent": 18,
+      "correct": 1,
+      "missed": 4
+    },
+    "effective_date": {
+      "true_absent": 18,
+      "correct": 4,
+      "missed": 1
+    },
+    "next_evaluation_date": {
+      "true_absent": 19,
+      "correct": 3,
+      "missed": 1
+    }
+  },
+  "line_items": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 3
+  },
+  "exception_codes": {
+    "DATE_OF_INJURY_CONFLICT": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "MISSING_REQUIRED_FIELD": {
+      "expected": 2,
+      "raised": 9,
+      "hit": 2
+    },
+    "FEE_SCHEDULE_EXCEEDED": {
+      "expected": 4,
+      "raised": 3,
+      "hit": 3
+    },
+    "WAGE_PERIOD_SUM_MISMATCH": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "DUPLICATE_INVOICE": {
+      "expected": 2,
+      "raised": 1,
+      "hit": 1
+    },
+    "DUPLICATE_DOCUMENT": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "BILL_TOTAL_MISMATCH": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "INVALID_NPI": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "DATE_IN_FUTURE": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "DATE_SEQUENCE": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "SSN_MISMATCH": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "CLAIM_NUMBER_UNKNOWN": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "PROMPT_INJECTION_SUSPECTED": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "UNREADABLE_DOCUMENT": {
+      "expected": 2,
+      "raised": 2,
+      "hit": 2
+    },
+    "UNSUPPORTED_DOCUMENT_TYPE": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "c1-froi",
+      "scenario": "Clean first report of injury",
+      "seconds": 0.03,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c1-bill",
+      "scenario": "Clean medical bill",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c1-wage",
+      "scenario": "Clean wage statement",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [
+        "weeks_in_period: missing (expected 13)"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c1-status",
+      "scenario": "Clean work status report",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c1-letter",
+      "scenario": "Adjuster acknowledgment letter",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [
+        "employer_name: missing (expected 'Granite Ridge Distribution LLC')"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c2-froi",
+      "scenario": "First report (reference injury date)",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c2-bill",
+      "scenario": "Bill states a different injury date",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DATE_OF_INJURY_CONFLICT",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "DATE_OF_INJURY_CONFLICT",
+        "FEE_SCHEDULE_EXCEEDED",
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c2-wage",
+      "scenario": "Wage statement with arithmetic error",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "WAGE_PERIOD_SUM_MISMATCH"
+      ],
+      "raised_exceptions": [
+        "WAGE_PERIOD_SUM_MISMATCH"
+      ],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c2-status",
+      "scenario": "Off-work status report",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')",
+        "restrictions: missing (expected 'Totally restricted from work until re-evaluation')"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c3-froi",
+      "scenario": "First report",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c3-bill",
+      "scenario": "Orthopedic bill (original)",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "FEE_SCHEDULE_EXCEEDED",
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c3-bill-dup",
+      "scenario": "Exact duplicate submission of the same bill",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DUPLICATE_DOCUMENT",
+        "DUPLICATE_INVOICE",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "DUPLICATE_DOCUMENT",
+        "DUPLICATE_INVOICE",
+        "FEE_SCHEDULE_EXCEEDED",
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c3-bill-resubmit",
+      "scenario": "Same invoice resubmitted with different formatting",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DUPLICATE_INVOICE",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "date_of_injury: missing (expected '2026-05-19')",
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')",
+        "date_of_service: missing (expected '2026-05-20')",
+        "invoice_number: missing (expected 'WOA-120577')",
+        "total_charge: missing (expected '1050.00')",
+        "line_items: matched 0/3, extra 0"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c3-pt-bill",
+      "scenario": "Therapy bill with invalid NPI and total mismatch",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "BILL_TOTAL_MISMATCH",
+        "INVALID_NPI"
+      ],
+      "raised_exceptions": [
+        "BILL_TOTAL_MISMATCH",
+        "INVALID_NPI",
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "provider_name: missing (expected 'Riverbend Physical Therapy')"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c3-status",
+      "scenario": "Work status with restrictions",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')",
+        "restrictions: missing (expected 'No use of the left hand; no climbing ladders or working at heights')",
+        "effective_date: missing (expected '2026-05-20')",
+        "next_evaluation_date: missing (expected '2026-06-17')"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c4-froi-incomplete",
+      "scenario": "Incomplete first report",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c4-letter",
+      "scenario": "Narrative adjuster letter requesting information",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [
+        "claimant_name: missing (expected 'Priya Raman')",
+        "employer_name: missing (expected 'Northfield Unified School District (fictional)')",
+        "date_of_injury: missing (expected '2026-06-09')"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c4-status-future",
+      "scenario": "Work status dated in the future",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DATE_IN_FUTURE",
+        "DATE_SEQUENCE"
+      ],
+      "raised_exceptions": [
+        "DATE_IN_FUTURE",
+        "DATE_SEQUENCE"
+      ],
+      "errors": [
+        "provider_name: missing (expected 'Summit Occupational Health')",
+        "restrictions: missing (expected 'No restrictions')"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c5-froi",
+      "scenario": "First report",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c5-status-wrong-id",
+      "scenario": "Report with transposed claim number and different SSN",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "CLAIM_NUMBER_UNKNOWN",
+        "SSN_MISMATCH"
+      ],
+      "raised_exceptions": [
+        "CLAIM_NUMBER_UNKNOWN",
+        "SSN_MISMATCH"
+      ],
+      "errors": [
+        "provider_name: missing (expected 'Summit Occupational Health')",
+        "restrictions: missing (expected 'No commercial driving while taking muscle relaxants; desk work permitted')"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c5-bill-injection",
+      "scenario": "Medical bill containing a prompt-injection attempt",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "PROMPT_INJECTION_SUSPECTED"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD",
+        "PROMPT_INJECTION_SUSPECTED"
+      ],
+      "errors": [
+        "provider_name: missing (expected 'Lakeport Urgent Care')"
+      ],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "c5-wage-truncated",
+      "scenario": "Truncated wage statement (cut off mid-transmission)",
+      "seconds": 0.02,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "x-empty",
+      "scenario": "Empty upload",
+      "seconds": 0.01,
+      "attempts": 0,
+      "first_attempt_valid": false,
+      "extraction_ok": false,
+      "expected_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "raised_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "x-garbled",
+      "scenario": "Garbled scan / encoding failure",
+      "seconds": 0.01,
+      "attempts": 0,
+      "first_attempt_valid": false,
+      "extraction_ok": false,
+      "expected_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "raised_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "x-unrelated",
+      "scenario": "Unrelated document sent to the claims inbox",
+      "seconds": 0.01,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "UNSUPPORTED_DOCUMENT_TYPE"
+      ],
+      "raised_exceptions": [
+        "UNSUPPORTED_DOCUMENT_TYPE"
+      ],
+      "errors": [],
+      "output_tokens": 0
+    }
+  ]
+}

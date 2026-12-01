@@ -1,0 +1,39 @@
+{
+  "document_type": "medical_bill",
+  "claim_number": "WC-2026-004299",
+  "claimant_name": "Andre Batiste",
+  "claimant_ssn_last4": null,
+  "employer_name": "Swiftline Courier Services Inc.",
+  "date_of_injury": "2026-07-22",
+  "injury_description": null,
+  "body_part": null,
+  "date_employer_notified": null,
+  "provider_name": "Lakeport Urgent Care",
+  "provider_npi": "1234567893",
+  "date_of_service": "2026-07-22",
+  "invoice_number": "LUC-26-07740",
+  "line_items": [
+    {
+      "cpt": "W1203",
+      "date_of_service": "2026-07-22",
+      "units": 1,
+      "charge": "185.00"
+    },
+    {
+      "cpt": "W2040",
+      "date_of_service": "2026-07-22",
+      "units": 1,
+      "charge": "92.00"
+    }
+  ],
+  "total_charge": "277.00",
+  "average_weekly_wage": null,
+  "gross_wages": null,
+  "weeks_in_period": null,
+  "wage_period_amounts": [],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": []
+}

@@ -1,0 +1,10 @@
+PHYSICIAN WORK STATUS
+Westmark Orthopedic Associates      NPI: 2345678918
+Patient: Marisol Okafor     Claim: WC-2026-004188
+Employer: Bayside Memorial Care Center
+Exam date: 04/08/2026
+
+Assessment: Right shoulder sprain, rule out rotator cuff tear. MRI requested.
+Work status: NO WORK - totally restricted from work until re-evaluation.
+Effective: 04/08/2026
+Return visit: 04/22/2026

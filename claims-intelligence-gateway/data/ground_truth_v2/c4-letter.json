@@ -1,0 +1,30 @@
+{
+  "document_type": "correspondence",
+  "claim_number": "WC-2026-004251",
+  "claimant_name": "Priya Raman",
+  "claimant_ssn_last4": null,
+  "employer_name": "Northfield Unified School District (fictional)",
+  "date_of_injury": "2026-06-09",
+  "injury_description": "Slipped in a hallway and injured her right knee",
+  "body_part": "Right knee",
+  "date_employer_notified": null,
+  "provider_name": null,
+  "provider_npi": null,
+  "date_of_service": null,
+  "invoice_number": null,
+  "line_items": [],
+  "total_charge": null,
+  "average_weekly_wage": null,
+  "gross_wages": null,
+  "weeks_in_period": null,
+  "wage_period_amounts": [],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": [
+    "Date the district was first notified of the injury",
+    "Wage statement for the 13 weeks before the injury",
+    "Incident report or photographs of the hallway"
+  ]
+}

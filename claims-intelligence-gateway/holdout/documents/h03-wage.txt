@@ -1,0 +1,29 @@
+PETREL BAY SEAFOOD PACKERS INC. - PAYROLL OFFICE
+EMPLOYER'S WAGE VERIFICATION FOR WORKERS' COMPENSATION
+(Synthetic demonstration document)
+
+To: Harborline Mutual Insurance Company (fictional)        Re claim: WC-2026-005601
+Worker: Lucinda Farrow        Position: Line lead, packing        Injury date: 09/28/2026
+Paid: every two weeks (biweekly)
+
+Gross earnings for the 26 weeks ending before the injury (13 biweekly pay periods):
+
+  Period ending    Regular    Overtime    Gross pay
+  04/04/2026      1,480.00       0.00      1,480.00
+  04/18/2026      1,480.00     111.00      1,591.00
+  05/02/2026      1,480.00       0.00      1,480.00
+  05/16/2026      1,480.00       0.00      1,480.00
+  05/30/2026      1,480.00     222.00      1,702.00
+  06/13/2026      1,480.00       0.00      1,480.00
+  06/27/2026      1,480.00       0.00      1,480.00
+  07/11/2026      1,480.00      74.00      1,554.00
+  07/25/2026      1,480.00       0.00      1,480.00
+  08/08/2026      1,480.00       0.00      1,480.00
+  08/22/2026      1,480.00       0.00      1,480.00
+  09/05/2026      1,480.00     185.00      1,665.00
+  09/19/2026      1,480.00       0.00      1,480.00
+
+Total gross earnings, 26 weeks: $19,832.00
+Average weekly wage (total divided by 26): $762.77
+
+Certified correct: D. Marchetti, Payroll Supervisor, 10/05/2026

@@ -1,0 +1,31 @@
+STATE OF WEST MERIDIAN (FICTIONAL) - DEPARTMENT OF LABOR
+FORM WM-1: EMPLOYER'S FIRST REPORT OF OCCUPATIONAL INJURY
+(Synthetic demonstration document - not a real claim)
+
+SECTION A - CARRIER
+ 1. Carrier / TPA ............ Harborline Mutual Insurance Company (fictional)
+ 2. Carrier claim no. ........ WC-2026-005512
+
+SECTION B - EMPLOYER
+ 3. Employer legal name ...... Tallgrass Cold Storage Cooperative
+ 4. Location of accident ..... Freezer dock 3, 1180 Prairie Line Road, Ostrander, WM 55140
+ 5. Nature of business ....... Refrigerated warehousing
+
+SECTION C - EMPLOYEE
+ 6. Name (first, MI, last) ... Renata Kowalczyk
+ 7. Social Security no. ...... 987-65-4326
+ 8. Date of birth ............ 02/19/1984
+ 9. Job title ................ Forklift operator
+10. Date of hire ............. 05/06/2019
+
+SECTION D - INJURY
+11. Date of injury ........... August 11, 2026        12. Time: 5:40 AM
+13. Date employer first knew . August 11, 2026
+14. What happened ............ Stepped down from the forklift onto a patch of ice at the freezer door and twisted the left ankle.
+15. Part of body ............. Left ankle
+16. Nature of injury ......... Sprain
+17. Treated at ............... Ostrander Community Urgent Care
+18. Did employee lose time beyond the day of injury?  (X) Yes  ( ) No
+19. Last day worked .......... August 11, 2026
+
+Completed by: K. Ibarra, Safety Coordinator          Date completed: 08/12/2026

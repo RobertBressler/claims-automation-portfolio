@@ -1,0 +1,23 @@
+policy_number,carrier,employer_name,fein,entity_id,phone,street,city,postal,effective_date,expiration_date,cancellation_date
+WC-880000,Specimen Casualty (synthetic),Cedar Air & Heat Inc,00-0267010,NB-E4000002,,,Harlow,00011,2026-11-27,2027-11-27,
+WC-880001,Specimen Casualty (synthetic),Larkspur Roofing LLC,00-0564508,,(201) 555-0121,,Pine Hollow,00012,2026-11-26,2027-11-26,
+WC-880002,Specimen Casualty (synthetic),Meadowlark Plumbing Co,00-0946224,,,1759 Ferry St,Easton Bay,00013,2026-11-25,2027-11-25,
+WC-880003,Specimen Casualty (synthetic),Juniper Electric Co,00-0427188,NB-E4000005,,,Pine Hollow,00012,2026-11-24,2027-11-24,
+WC-880004,Placeholder Indemnity (synthetic),Ironwood Air & Heat Group Inc,00-0289172,,(201) 555-0169,,Harlow,00011,2026-11-23,2027-11-23,
+WC-880005,Example Mutual (synthetic),Northstar Roofing Co,00-0253536,,,4119 Beacon Ln,Pine Hollow,00012,2026-11-22,2027-11-22,
+WC-880006,Example Mutual (synthetic),Quill Plumbing LLC,00-0889116,NB-E4000008,,,Easton Bay,00013,2026-11-21,2027-11-21,
+WC-880007,Example Mutual (synthetic),Harbor Electric Group Inc,00-0963020,NB-E4000009,,,Pine Hollow,00012,2026-05-14,2027-05-14,2026-10-25
+WC-880008,Example Mutual (synthetic),Silverline Air & Heat Co,00-0778853,NB-E4000010,,,Easton Bay,00013,2026-05-14,2027-05-14,2026-11-10
+WC-880009,Example Mutual (synthetic),Bluewater Roofing LLC,00-0826432,NB-E4000011,,,Easton Bay,00013,2026-05-14,2027-05-14,2026-10-01
+WC-880010,Example Mutual (synthetic),Westbrook Plumbing LLC,00-0907791,NB-E4000012,,,Marrow Creek,00014,2024-12-30,2025-12-30,
+WC-880011,Example Mutual (synthetic),Sable Electric Services LLC,00-0991366,NB-E4000013,,,Easton Bay,00013,2026-10-21,2027-10-21,
+WC-880012,Placeholder Indemnity (synthetic),Silverline Elmstead Plumbing Services LLC,00-0660181,EMR-600100,,,Corvale,00021,2026-11-20,2027-11-20,
+WC-880013,Example Mutual (synthetic),Maple Stonegate Electrical Group Inc,00-0136384,EMR-600101,,,Ashby Point,00022,2026-11-20,2027-11-20,
+WC-880014,Placeholder Indemnity (synthetic),Silverline Driftwood Logistics LLC,00-0405998,,,,Harlow,00011,2026-04-23,2027-04-23,
+WC-880015,Placeholder Indemnity (synthetic),Driftwood Umber Logistics LLC,00-0878058,,,,Harlow,00011,2026-08-22,2027-08-22,
+WC-880016,Example Mutual (synthetic),Juniper Lakeside Logistics LLC,00-0302812,,,,Harlow,00011,2026-07-25,2027-07-25,
+WC-880017,Example Mutual (synthetic),Sable Harbor Logistics LLC,00-0508679,,,,Harlow,00011,2026-05-12,2027-05-12,
+WC-880018,Placeholder Indemnity (synthetic),Glenrock Juniper Logistics LLC,00-0208810,,,,Harlow,00011,2026-03-17,2027-03-17,
+WC-880019,Specimen Casualty (synthetic),Brightwater Norcross Logistics LLC,00-0840603,,,,Harlow,00011,2026-10-11,2027-10-11,
+WC-880020,Example Mutual (synthetic),Ironwood Quill Logistics LLC,00-0819398,,,,Harlow,00011,2026-05-03,2027-05-03,
+WC-880021,Placeholder Indemnity (synthetic),Cobalt Bluewater Logistics LLC,00-0792348,,,,Harlow,00011,2026-02-15,2027-02-15,

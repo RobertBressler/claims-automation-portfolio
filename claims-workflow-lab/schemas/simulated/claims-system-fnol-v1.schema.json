@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "_Loss": {
+      "additionalProperties": true,
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Date"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "description"
+      ],
+      "title": "_Loss",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "description": "What the simulated receiver requires. Deliberately different from our canonical model.",
+  "properties": {
+    "approval": {
+      "additionalProperties": true,
+      "title": "Approval",
+      "type": "object"
+    },
+    "externalRef": {
+      "minLength": 3,
+      "title": "Externalref",
+      "type": "string"
+    },
+    "insured": {
+      "additionalProperties": true,
+      "title": "Insured",
+      "type": "object"
+    },
+    "loss": {
+      "$ref": "#/$defs/_Loss"
+    },
+    "worker": {
+      "additionalProperties": true,
+      "title": "Worker",
+      "type": "object"
+    }
+  },
+  "required": [
+    "externalRef",
+    "insured",
+    "worker",
+    "loss",
+    "approval"
+  ],
+  "title": "Fnol",
+  "type": "object"
+}

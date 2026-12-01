@@ -1,0 +1,30 @@
+{
+  "document_type": "wage_statement",
+  "claim_number": "WC-2026-004188",
+  "claimant_name": "Marisol Okafor",
+  "claimant_ssn_last4": null,
+  "employer_name": "Bayside Memorial Care Center",
+  "date_of_injury": "2026-04-02",
+  "injury_description": null,
+  "body_part": null,
+  "date_employer_notified": null,
+  "provider_name": null,
+  "provider_npi": null,
+  "date_of_service": null,
+  "invoice_number": null,
+  "line_items": [],
+  "total_charge": null,
+  "average_weekly_wage": "862.62",
+  "gross_wages": "11214.00",
+  "weeks_in_period": 13,
+  "wage_period_amounts": [
+    "3280.00",
+    "3344.00",
+    "4190.00"
+  ],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": []
+}

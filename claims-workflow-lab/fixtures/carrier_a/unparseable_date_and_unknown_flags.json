@@ -1,0 +1,18 @@
+{
+  "formatVersion": "A1",
+  "claimRef": "NM-2026-000207",
+  "rcvdTs": "11/04/2026 09:15",
+  "empName": "Pinecrest Bakery Supply",
+  "polNo": "WC-SIM-10057",
+  "state": "FL",
+  "wkrFirst": "Lee",
+  "wkrLast": "Example",
+  "doi": "13/45/2026",
+  "dor": "11/03/2026",
+  "accDesc": "Slipped on a wet floor near the ovens",
+  "bodyPart": "right knee",
+  "lostTimeInd": "U",
+  "rtwRestrInd": "U",
+  "txInd": "U",
+  "txType": "UNK"
+}

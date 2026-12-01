@@ -1,0 +1,52 @@
+{
+  "_comment": "Every jurisdiction, trade mapping, day count and weight lives here and nowhere else. Jurisdictions are fictional; class codes are illustrative and always require underwriting review.",
+  "jurisdictions": {
+    "NB": {
+      "name": "Northbridge (fictional)",
+      "authority": "Northbridge Construction Industry Licensing Board",
+      "freshness": "ORIGINAL_DATE",
+      "eligibility_window_days": 30,
+      "first_term_max_days": 761,
+      "lanes": {
+        "PC": "plumbing",
+        "EC": "electrical",
+        "MC": "hvac",
+        "RC": "roofing"
+      }
+    },
+    "EM": {
+      "name": "Eastmere (fictional)",
+      "authority": "Eastmere Department of Professional Regulation",
+      "freshness": "DIFF_DETECTED",
+      "eligibility_window_days": 21,
+      "lanes": {
+        "PLB": "plumbing",
+        "ELE": "electrical",
+        "HVA": "hvac",
+        "CAR": "carpentry"
+      }
+    }
+  },
+  "trades": {
+    "plumbing":   {"class_code": "5183", "class_label": "Plumbing",                              "hazard_tier": "MEDIUM"},
+    "electrical": {"class_code": "5190", "class_label": "Electrical work",                       "hazard_tier": "MEDIUM"},
+    "hvac":       {"class_code": "5537", "class_label": "Heating and air conditioning",          "hazard_tier": "MEDIUM"},
+    "roofing":    {"class_code": "5551", "class_label": "Roofing",                               "hazard_tier": "HIGH"},
+    "carpentry":  {"class_code": "5645", "class_label": "Residential carpentry",                 "hazard_tier": "HIGH"}
+  },
+  "coverage": {
+    "filing_grace_days": 10,
+    "recent_lapse_days": 120
+  },
+  "cohort": {
+    "target": 15,
+    "hard_max": 20
+  },
+  "scoring": {
+    "gap":       {"LAPSED": 40, "NO_RECORD": 35, "EXEMPT_OFFICERS_ONLY": 15},
+    "hazard":    {"HIGH": 25, "MEDIUM": 15, "LOW": 5},
+    "freshness": [[7, 20], [14, 15], [30, 10]],
+    "freshness_unknown_date": 8,
+    "multi_credential": 5
+  }
+}

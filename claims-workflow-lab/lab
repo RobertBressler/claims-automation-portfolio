@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# Claims Workflow Lab - local control script. Everything stays inside this directory
+# (plus uv's standard package cache in ~/.cache/uv). Binds to 127.0.0.1 only.
+set -euo pipefail
+cd "$(dirname "$0")"
+if [ -f .env ]; then set -a; . ./.env; set +a; fi      # optional local settings, see .env.example
+APP_PORT="${CLAIMS_LAB_APP_PORT:-8741}"
+SIM_PORT="${CLAIMS_LAB_SIM_PORT:-8742}"
+RUN=var/run; LOGS=var/logs
+export HF_HOME="$PWD/var/models/hf"
+export CUDA_VISIBLE_DEVICES=""          # CPU only: never touch the GPU or its drivers
+KOKORO_URL=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+
+running() { [ -f "$RUN/$1.pid" ] && kill -0 "$(cat "$RUN/$1.pid")" 2>/dev/null; }
+
+case "${1:-help}" in
+  setup)
+    command -v uv >/dev/null || { echo "uv is required: https://docs.astral.sh/uv/getting-started/installation/"; exit 1; }
+    if [ "${2:-}" = "--text-only" ]; then
+      uv sync --frozen
+      echo "text-only setup complete (no speech packages or models). Start with: CLAIMS_LAB_SPEECH=off ./lab start"; exit 0
+    fi
+    command -v curl >/dev/null || { echo "curl is required to download the speech models"; exit 1; }
+    uv sync --frozen --extra speech
+    mkdir -p var/models/kokoro var/models/hf
+    for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+      [ -s "var/models/kokoro/$f" ] || { echo "downloading $f"; curl -SL --fail --progress-bar -o "var/models/kokoro/$f.part" "$KOKORO_URL/$f" && mv "var/models/kokoro/$f.part" "var/models/kokoro/$f"; }
+    done
+    .venv/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('${CLAIMS_LAB_STT_MODEL:-small.en}', device='cpu', compute_type='int8', download_root='var/models/hf')"
+    echo "setup complete" ;;
+  start)
+    [ -x .venv/bin/uvicorn ] || { echo "not set up yet: run ./lab setup (or ./lab setup --text-only)"; exit 1; }
+    mkdir -p "$RUN" "$LOGS"
+    if running sim; then echo "simulator already running"; else
+      nohup .venv/bin/uvicorn claims_lab.sims.app:app_from_env --factory --host 127.0.0.1 --port "$SIM_PORT" >"$LOGS/sim.log" 2>&1 &
+      echo $! >"$RUN/sim.pid"; fi
+    if running app; then echo "app already running"; else
+      nohup .venv/bin/uvicorn claims_lab.app:app_from_env --factory --host 127.0.0.1 --port "$APP_PORT" >"$LOGS/app.log" 2>&1 &
+      echo $! >"$RUN/app.pid"; fi
+    ok=""; for i in $(seq 1 60); do .venv/bin/python -c "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:$APP_PORT/api/v1/health', timeout=1)" 2>/dev/null && { ok=1; break; }; sleep 0.5; done
+    [ -n "$ok" ] || { echo "the app did not start - last lines of $LOGS/app.log:"; tail -n 15 "$LOGS/app.log"; }
+    "$0" status ;;
+  stop)
+    for n in app sim; do
+      if running $n; then pid="$(cat "$RUN/$n.pid")"; kill "$pid"
+        for i in $(seq 1 50); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done   # wait so the port is free
+        echo "stopped $n"; fi; rm -f "$RUN/$n.pid"; done ;;
+  restart) "$0" stop; sleep 1; "$0" start ;;
+  status)
+    for n in app sim; do running $n && echo "$n: running (pid $(cat "$RUN/$n.pid"))" || echo "$n: stopped"; done
+    echo "App:        http://127.0.0.1:$APP_PORT/        (API docs: /docs)"
+    echo "Simulators: http://127.0.0.1:$SIM_PORT/docs    (SIMULATED policy + claims-system APIs)"
+    .venv/bin/python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:$APP_PORT/api/v1/health', timeout=2).read().decode())" 2>/dev/null || true ;;
+  reset)
+    "$0" stop
+    rm -f var/claims_lab.sqlite3* var/sim_systems.sqlite3*
+    rm -rf var/recordings var/logs var/run
+    echo "demo data deleted (claims, sessions, audit trail, retained recordings, logs). Models and prompt-audio cache kept. Run ./lab start" ;;
+  test) .venv/bin/python -m pytest "${@:2}" ;;
+  test-audio) .venv/bin/python -m pytest -m audio "${@:2}" ;;
+  fixtures) .venv/bin/python scripts/make_audio_fixtures.py "${@:2}" ;;
+  scenarios) .venv/bin/python scripts/run_audio_scenarios.py "${@:2}" ;;
+  browser-check) .venv/bin/python scripts/browser_check.py "${@:2}" ;;
+  schemas) .venv/bin/python scripts/export_schemas.py ;;
+  seed) .venv/bin/python scripts/seed_demo.py ;;
+  *) cat <<USAGE
+usage: ./lab <command>
+  setup [--text-only]  install locked dependencies into .venv; download speech models unless --text-only
+  start | stop | restart | status
+  seed                 load five fictional reports into the running app
+  reset                DELETES local demo data (stops the app first; keeps models)
+  test                 fast tests (no speech models needed)
+  test-audio           tests with real speech recognition and synthesis
+  scenarios            end-to-end audio scenarios -> docs/measurements/
+  browser-check        headless Chrome checks against the running app (needs Google Chrome and ffmpeg)
+  fixtures | schemas   regenerate synthetic audio (needs ffmpeg) / JSON Schema + examples
+USAGE
+  ;;
+esac

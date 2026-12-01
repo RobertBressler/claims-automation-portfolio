@@ -1,0 +1,2 @@
+policy_number,carrier,employer_name,fein,entity_id,phone,street,city,postal,effective_date,expiration_date,cancellation_date
+WC-880011,Example Mutual (synthetic),Sable Electric Services LLC,00-0991366,NB-E4000013,,,Easton Bay,00013,2026-10-21,2027-10-21,2026-11-24

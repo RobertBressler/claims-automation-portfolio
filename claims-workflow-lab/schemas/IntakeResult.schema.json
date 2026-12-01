@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "duplicate": {
+      "description": "True when this exact payload was already received from this source",
+      "title": "Duplicate",
+      "type": "boolean"
+    },
+    "facts_recorded": {
+      "title": "Facts Recorded",
+      "type": "integer"
+    },
+    "issues": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "open_discrepancies": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Discrepancies",
+      "type": "array"
+    },
+    "policy_lookup": {
+      "title": "Policy Lookup",
+      "type": "string"
+    },
+    "submission_id": {
+      "title": "Submission Id",
+      "type": "string"
+    },
+    "unmapped_keys": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Unmapped Keys",
+      "type": "array"
+    }
+  },
+  "required": [
+    "claim_id",
+    "submission_id",
+    "duplicate",
+    "facts_recorded",
+    "policy_lookup"
+  ],
+  "title": "IntakeResult",
+  "type": "object"
+}

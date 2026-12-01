@@ -1,0 +1,15 @@
+WORK STATUS REPORT
+Provider: Summit Occupational Health          NPI: 4567891237
+Patient: Dana R. Whitfield
+Employer: Granite Ridge Distribution LLC
+Claim No.: WC-2026-004117
+Date of Injury: 03/14/2026
+Date of Visit: 03/17/2026
+
+Diagnosis: Lumbar strain
+Work Status: MODIFIED DUTY
+Restrictions: No lifting over 15 lbs. No repetitive bending. May sit or stand as needed.
+Restrictions effective: 03/17/2026
+Next evaluation: 03/31/2026
+
+Treating clinician signature on file.

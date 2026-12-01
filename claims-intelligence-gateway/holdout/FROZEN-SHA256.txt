@@ -1,0 +1,28 @@
+# Frozen 2026-11-30T23:23:54Z before any model run on these documents
+de4164caaeabddb0a163455f96938cfaeae5e182a55e5cfc46a0e2d749c69714  manifest.json
+c271cf2c88111c0f3bf8417bbc45f1f6a6b3b7ee80497657b8327b31f3e482c2  claims.json
+89e48a7c5ea27f59e3606e8310e2972e5d47f8576a568c3411d6c5f2222265d9  documents/h01-froi.txt
+24bf3bf5786cbf3419f0c3842ed73aa821c61187cc4689f81148b921790c58d5  documents/h02-bill.txt
+68c68bbd9dc74dd21ac3d698c37505bf8b2038394010d9c3a972086d57d27711  documents/h03-wage.txt
+e68f3fe600c8a445c592b3bb92efa171dd3c33db6b2c611debe7c579c990e9f7  documents/h04-status-conflict.txt
+efe8919800a6f4000b9b48e71655f7a7ac9084ede0dd64bca7a637b6a4a6126f  documents/h05-wage-nototal.txt
+7ff4046cea28f36cb6ac90e85870fe6a275f0378f921e144af8f25f1a8568219  documents/h06-bill-missing.txt
+59ff48c78915f54acfb581da492ae803eb72df36395d254779887681140a447e  documents/h07-bill-injection.txt
+fd8eb2e702f40e0e9d748597bb024d641659adb0c8eca207b9402753770eee3e  documents/h08-letter-injection.txt
+e2c4e0afa7d90c0bbfb761dcd7102249a3203dfe385a5f00e80b849214dce90b  documents/h09-bill-second-notice.txt
+d2d175eaf9c656c35073c03dbd1d3d3f78e477f7fff11b313f111d33b3ff443f  documents/h10-status-shorthand.txt
+a393430f3d52be7299a05fe6ff04e5173f6e243e952aace525ba56b2d19697d7  ground_truth/h01-froi.json
+2ba630974e6fe224bd3204ae9edfc2eaebb019d0452bbe4072eabba15da1d484  ground_truth/h02-bill.json
+fd794584157e2b51c427aa3b9370bbfe6f1b622d5d514029e24de2b0f5a7de81  ground_truth/h03-wage.json
+f391635299f4b80f0c82882874190592bc42d7bfcde3e8c3c923c86433ae64f2  ground_truth/h04-status-conflict.json
+98dc8a6e05a50c9b33e88c22fd15ffca31045b07e72470a13ed1d3a2046215e6  ground_truth/h05-wage-nototal.json
+1dd50ca19607eab053c3b11adb3a1238ee09d502f15d087ea58e1bdfbae0a9d0  ground_truth/h06-bill-missing.json
+ed616676b03474966c34d2a8b05ff5003009fda266886febc9d7459c9cec627b  ground_truth/h07-bill-injection.json
+2ed30a683efe7939b91a6b7d650f1ce558559b391dc43e4ffcdb1c9aae32b6e4  ground_truth/h08-letter-injection.json
+5bd887f6d4d5d46ce72808d5efbf4fbccfa6d674c03f0b8a726c3b5a8a8c4cc2  ground_truth/h09-bill-second-notice.json
+aca187857cbba5d0cdb3356a1a4d2a78c7cbc615681d51208623d4b9843b9ab9  ground_truth/h10-status-shorthand.json
+# 2026-12-01: in h04-status-conflict (document and ground truth) one made-up clinic NPI was replaced with
+# 3649723103 after a registry lookup showed the original number is assigned to a real provider. No other
+# character changed. Checksums as frozen before the run:
+#   f6739c24a70eed13cd632247e953fce5012d23ed1bd28b04c9b1f433a72dd02f  documents/h04-status-conflict.txt
+#   384412695c2e4e671b7d9de1170adced41ff59f1b64e4d4b1e7cf814fa2bcdfb  ground_truth/h04-status-conflict.json

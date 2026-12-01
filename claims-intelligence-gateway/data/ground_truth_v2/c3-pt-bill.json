@@ -1,0 +1,45 @@
+{
+  "document_type": "medical_bill",
+  "claim_number": "WC-2026-004203",
+  "claimant_name": "Tomas Lindqvist",
+  "claimant_ssn_last4": null,
+  "employer_name": "Cobalt Peak Roofing Co.",
+  "date_of_injury": null,
+  "injury_description": null,
+  "body_part": null,
+  "date_employer_notified": null,
+  "provider_name": "Riverbend Physical Therapy",
+  "provider_npi": "2345678911",
+  "date_of_service": "2026-06-10",
+  "invoice_number": "RPT-77310",
+  "line_items": [
+    {
+      "cpt": "W7110",
+      "date_of_service": "2026-06-10",
+      "units": 2,
+      "charge": "96.00"
+    },
+    {
+      "cpt": "W7140",
+      "date_of_service": "2026-06-10",
+      "units": 1,
+      "charge": "48.00"
+    },
+    {
+      "cpt": "W7110",
+      "date_of_service": "2026-06-12",
+      "units": 2,
+      "charge": "96.00"
+    }
+  ],
+  "total_charge": "264.00",
+  "average_weekly_wage": null,
+  "gross_wages": null,
+  "weeks_in_period": null,
+  "wage_period_amounts": [],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": []
+}

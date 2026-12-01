@@ -1,0 +1,26 @@
+WAGE STATEMENT
+Claim Number: WC-2026-004117
+Employee: Dana R. Whitfield
+Employer: Granite Ridge Distribution LLC
+Date of Injury: 03/14/2026
+Pay Frequency: Weekly        Hourly Rate: $22.75
+
+Earnings for the 13 full weeks before the week of injury:
+Week Ending   Hours   Gross
+12/13/2025    40.0    $910.00
+12/20/2025    40.0    $910.00
+12/27/2025    40.0    $910.00
+01/03/2026    40.0    $910.00
+01/10/2026    40.0    $910.00
+01/17/2026    40.0    $910.00
+01/24/2026    40.0    $910.00
+01/31/2026    40.0    $910.00
+02/07/2026    40.0    $910.00
+02/14/2026    40.0    $910.00
+02/21/2026    40.0    $910.00
+02/28/2026    40.0    $910.00
+03/07/2026    40.0    $910.00
+
+Total Gross Wages (13 weeks): $11,830.00
+Average Weekly Wage: $910.00
+Certified by: Payroll Department, Granite Ridge Distribution LLC

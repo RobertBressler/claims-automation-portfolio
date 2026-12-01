@@ -1,0 +1,15 @@
+code,description,max_allowed_per_unit
+W1203,New patient clinic visit - basic,190.00
+W1204,New patient clinic visit - extended,270.00
+W1213,Follow-up clinic visit - basic,120.00
+W1214,Follow-up clinic visit - extended,165.00
+W2040,Neck X-ray,95.00
+W2100,Lower back X-ray,100.00
+W3030,Shoulder X-ray,90.00
+W3110,Wrist X-ray,92.00
+W4610,Joint injection - large joint,160.00
+W5600,Wrist fracture care without surgery,520.00
+W5075,Forearm cast application,150.00
+W7110,Supervised exercise therapy - per 15 minutes,50.00
+W7140,Hands-on therapy - per 15 minutes,50.00
+W8885,Anti-inflammatory injection,25.00

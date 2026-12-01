@@ -1,0 +1,45 @@
+{
+  "document_type": "medical_bill",
+  "claim_number": "WC-2026-005610",
+  "claimant_name": "Lucinda Farrow",
+  "claimant_ssn_last4": null,
+  "employer_name": "Petrel Bay Seafood Packers",
+  "date_of_injury": "2026-09-28",
+  "injury_description": "Low back pain after lifting totes of ice",
+  "body_part": "Low back",
+  "date_employer_notified": null,
+  "provider_name": "Petrel Bay Family Chiropractic",
+  "provider_npi": null,
+  "date_of_service": "2026-10-06",
+  "invoice_number": null,
+  "line_items": [
+    {
+      "cpt": "99203",
+      "date_of_service": "2026-10-06",
+      "units": 1,
+      "charge": "180.00"
+    },
+    {
+      "cpt": "72100",
+      "date_of_service": "2026-10-06",
+      "units": 1,
+      "charge": "100.00"
+    },
+    {
+      "cpt": "97140",
+      "date_of_service": "2026-10-06",
+      "units": 2,
+      "charge": "96.00"
+    }
+  ],
+  "total_charge": "376.00",
+  "average_weekly_wage": null,
+  "gross_wages": null,
+  "weeks_in_period": null,
+  "wage_period_amounts": [],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": []
+}

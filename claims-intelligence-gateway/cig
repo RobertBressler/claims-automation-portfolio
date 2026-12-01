@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Claims Intelligence Gateway - control script.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+LLAMA_TAG=b12844
+LLAMA_TGZ="llama-${LLAMA_TAG}-bin-ubuntu-x64.tar.gz"
+LLAMA_SHA=a123f9817a00af6d797d58a0d1c290cbeeeefeb8b5ad1324c3c2f4212c41a883
+MODEL_FILE=Qwen2.5-7B-Instruct-Q4_K_M.gguf
+MODEL_URL="https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/${MODEL_FILE}"
+MODEL_SHA=65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423
+MODEL_PORT="${CIG_MODEL_PORT:-18080}"
+MODEL_THREADS="${CIG_MODEL_THREADS:-8}"
+
+usage() {
+  cat <<USAGE
+Usage: ./cig <command>
+  setup          install Python dependencies (uv)
+  start          run the app on http://127.0.0.1:8765 (Ctrl-C to stop)
+  reset          delete local demo data (var/*.sqlite3) - the model files are kept
+  test           run the automated tests (no model needed)
+  eval           evaluate extraction against ground truth with the configured provider
+  eval-mock      evaluate with the mock provider
+  model-fetch    download llama.cpp (CPU build, ${LLAMA_TAG}) and ${MODEL_FILE} (~4.7 GB), checksum-verified
+  model-start    start the local model server on 127.0.0.1:${MODEL_PORT} (${MODEL_THREADS} CPU threads)
+  model-stop     stop it
+  model-status   show whether it is answering
+  test-live      run the live-model test against the configured provider
+  reliability    idempotency / duplicate-posting check under injected failures (no model needed)
+USAGE
+}
+
+need_uv() { command -v uv >/dev/null || { echo "uv is required: https://docs.astral.sh/uv/"; exit 1; }; }
+verify() { echo "$2  $1" | sha256sum -c --quiet - || { echo "checksum mismatch for $1"; exit 1; }; }
+
+case "${1:-}" in
+  setup) need_uv; uv sync ;;
+  start) need_uv; mkdir -p var; exec uv run python -m cig.web.app ;;
+  reset) rm -f var/gateway.sqlite3* var/claims_system.sqlite3* var/audit.head && echo "demo data cleared" ;;
+  test) need_uv; uv run pytest ;;
+  eval) need_uv; uv run python -m cig.eval.run "${@:2}" ;;
+  eval-mock) need_uv; uv run python -m cig.eval.run --provider mock "${@:2}" ;;
+  reliability) need_uv; uv run python -I scripts/reliability_check.py "${@:2}" ;;
+  test-live) need_uv; CIG_LIVE_TESTS=1 uv run pytest -m live -q -o addopts="" ;;
+  model-fetch)
+    mkdir -p var/bin var/models
+    if [ ! -x "var/bin/llama-${LLAMA_TAG}/llama-server" ]; then
+      curl -fL -o "var/bin/${LLAMA_TGZ}" "https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_TAG}/${LLAMA_TGZ}"
+      verify "var/bin/${LLAMA_TGZ}" "$LLAMA_SHA"
+      tar -xzf "var/bin/${LLAMA_TGZ}" -C var/bin && rm "var/bin/${LLAMA_TGZ}"
+    fi
+    if [ ! -f "var/models/${MODEL_FILE}" ]; then
+      curl -fL -o "var/models/${MODEL_FILE}.part" "$MODEL_URL"
+      verify "var/models/${MODEL_FILE}.part" "$MODEL_SHA"
+      mv "var/models/${MODEL_FILE}.part" "var/models/${MODEL_FILE}"
+    fi
+    echo "model files ready" ;;
+  model-start)
+    [ -x "var/bin/llama-${LLAMA_TAG}/llama-server" ] && [ -f "var/models/${MODEL_FILE}" ] || { echo "run ./cig model-fetch first"; exit 1; }
+    if curl -sf "http://127.0.0.1:${MODEL_PORT}/health" >/dev/null; then echo "already running"; exit 0; fi
+    mkdir -p var/logs
+    nohup "var/bin/llama-${LLAMA_TAG}/llama-server" -m "var/models/${MODEL_FILE}" --host 127.0.0.1 --port "$MODEL_PORT" \
+      -t "$MODEL_THREADS" -c 8192 --no-webui > var/logs/llama-server.log 2>&1 &
+    echo $! > var/llama-server.pid
+    for _ in $(seq 1 90); do curl -sf "http://127.0.0.1:${MODEL_PORT}/health" >/dev/null && { echo "model server ready on 127.0.0.1:${MODEL_PORT} (pid $(cat var/llama-server.pid))"; exit 0; }; sleep 2; done
+    echo "model server did not become ready; see var/logs/llama-server.log"; exit 1 ;;
+  model-stop)
+    if [ -f var/llama-server.pid ]; then kill "$(cat var/llama-server.pid)" 2>/dev/null || true; rm -f var/llama-server.pid; echo stopped; else echo "not running"; fi ;;
+  model-status) curl -sf "http://127.0.0.1:${MODEL_PORT}/health" && echo || echo "not running" ;;
+  *) usage ;;
+esac

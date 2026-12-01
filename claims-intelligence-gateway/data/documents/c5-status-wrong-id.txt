@@ -1,0 +1,9 @@
+WORK STATUS REPORT
+Summit Occupational Health     NPI: 4567891237
+Patient: Andre Batiste    SSN: 000-00-4352
+Claim No.: WC-2026-004929
+Employer: Swiftline Courier Services Inc.
+Date of Injury: 07/22/2026
+Date of Visit: 07/24/2026
+Work Status: MODIFIED DUTY. No commercial driving while taking muscle relaxants. Desk work permitted.
+Effective: 07/24/2026      Next evaluation: 08/07/2026

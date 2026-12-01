@@ -1,0 +1,38 @@
+[
+  {
+    "claim_number": "WC-2026-005512",
+    "claimant_name": "Renata Kowalczyk",
+    "ssn_last4": "4326",
+    "employer_name": "Tallgrass Cold Storage Cooperative",
+    "date_of_injury": "2026-08-11",
+    "status": "open",
+    "adjuster": "T. Okonkwo"
+  },
+  {
+    "claim_number": "WC-2026-005547",
+    "claimant_name": "Desmond Achterberg",
+    "ssn_last4": "4327",
+    "employer_name": "Ironwood Municipal Transit Authority (fictional)",
+    "date_of_injury": "2026-09-03",
+    "status": "open",
+    "adjuster": "T. Okonkwo"
+  },
+  {
+    "claim_number": "WC-2026-005601",
+    "claimant_name": "Lucinda Farrow",
+    "ssn_last4": "4328",
+    "employer_name": "Petrel Bay Seafood Packers Inc.",
+    "date_of_injury": "2026-09-28",
+    "status": "open",
+    "adjuster": "B. Lindgren"
+  },
+  {
+    "claim_number": "WC-2026-005633",
+    "claimant_name": "Gideon Halvorsen",
+    "ssn_last4": "4329",
+    "employer_name": "Marrow & Finch Cabinetry LLC",
+    "date_of_injury": "2026-10-14",
+    "status": "open",
+    "adjuster": "B. Lindgren"
+  }
+]

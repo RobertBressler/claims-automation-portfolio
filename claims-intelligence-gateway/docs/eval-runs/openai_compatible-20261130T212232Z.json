@@ -1,0 +1,632 @@
+{
+  "provider": "openai_compatible",
+  "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+  "is_live": true,
+  "reproducibility": {
+    "prompt_sha256": "e44621a9039e43fc",
+    "schema_sha256": "6c49efb5e40bb19b",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "cpu_count": 24,
+    "git_commit": "3865843",
+    "git_dirty": false,
+    "model_files": [
+      "Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+    ],
+    "llama_cpp_build": [
+      "llama-b12844"
+    ],
+    "model_threads": "8 (./cig default)"
+  },
+  "run_at": "2026-11-30T21:22:32+00:00",
+  "as_of": "2026-11-30",
+  "machine": "Linux x86_64",
+  "total_seconds": 679.4,
+  "summary": {
+    "documents": 25,
+    "documents_sent_to_model": 23,
+    "document_type_accuracy": 1.0,
+    "field_precision": 0.955,
+    "field_precision_ci95": [
+      0.914,
+      0.977
+    ],
+    "field_recall": 0.966,
+    "field_recall_ci95": [
+      0.928,
+      0.984
+    ],
+    "text_fields_correct_only_at_lenient_threshold": 0,
+    "fields_correctly_left_empty": 276,
+    "fields_correct": 170,
+    "fields_wrong_accepted": 0,
+    "fields_fabricated_accepted": 8,
+    "fields_missed": 6,
+    "fields_withheld_by_evidence_check": 5,
+    "withheld_that_were_wrong": 0,
+    "withheld_that_were_correct": 5,
+    "fabrications_withheld": 1,
+    "line_item_precision": 0.85,
+    "line_item_recall": 0.85,
+    "first_attempt_schema_valid": 1.0,
+    "extraction_failures": 0,
+    "exception_sets_exact": "25/25",
+    "expected_exceptions_raised": 1.0,
+    "unexpected_exceptions": 0,
+    "median_seconds_per_document": 28.21
+  },
+  "fields": {
+    "document_type": {
+      "correct": 23
+    },
+    "claim_number": {
+      "correct": 22,
+      "true_absent": 1
+    },
+    "claimant_name": {
+      "correct": 22,
+      "true_absent": 1
+    },
+    "claimant_ssn_last4": {
+      "correct": 5,
+      "true_absent": 18
+    },
+    "employer_name": {
+      "correct": 22,
+      "true_absent": 1
+    },
+    "date_of_injury": {
+      "correct": 18,
+      "true_absent": 5
+    },
+    "injury_description": {
+      "correct": 5,
+      "true_absent": 16,
+      "fabricated": 2
+    },
+    "body_part": {
+      "correct": 4,
+      "true_absent": 15,
+      "fabricated": 4
+    },
+    "date_employer_notified": {
+      "correct": 4,
+      "true_absent": 19
+    },
+    "provider_name": {
+      "fabricated": 1,
+      "correct": 12,
+      "true_absent": 10
+    },
+    "provider_npi": {
+      "true_absent": 12,
+      "correct": 11
+    },
+    "date_of_service": {
+      "true_absent": 11,
+      "missed": 5,
+      "withheld": 5,
+      "withheld_but_correct": 5,
+      "correct": 7
+    },
+    "invoice_number": {
+      "true_absent": 16,
+      "correct": 7
+    },
+    "total_charge": {
+      "true_absent": 16,
+      "correct": 7
+    },
+    "average_weekly_wage": {
+      "true_absent": 21,
+      "correct": 2
+    },
+    "gross_wages": {
+      "true_absent": 21,
+      "correct": 2
+    },
+    "weeks_in_period": {
+      "true_absent": 21,
+      "correct": 2
+    },
+    "work_status": {
+      "true_absent": 18,
+      "correct": 5
+    },
+    "restrictions": {
+      "true_absent": 17,
+      "correct": 4,
+      "fabricated": 1,
+      "missed": 1
+    },
+    "effective_date": {
+      "true_absent": 18,
+      "correct": 5
+    },
+    "next_evaluation_date": {
+      "true_absent": 19,
+      "correct": 4,
+      "fabrication_withheld": 1
+    }
+  },
+  "line_items": {
+    "tp": 17,
+    "fp": 3,
+    "fn": 3
+  },
+  "exception_codes": {
+    "DATE_OF_INJURY_CONFLICT": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "FEE_SCHEDULE_EXCEEDED": {
+      "expected": 4,
+      "raised": 4,
+      "hit": 4
+    },
+    "WAGE_PERIOD_SUM_MISMATCH": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "DUPLICATE_DOCUMENT": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "DUPLICATE_INVOICE": {
+      "expected": 2,
+      "raised": 2,
+      "hit": 2
+    },
+    "BILL_TOTAL_MISMATCH": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "INVALID_NPI": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "MISSING_REQUIRED_FIELD": {
+      "expected": 2,
+      "raised": 2,
+      "hit": 2
+    },
+    "DATE_SEQUENCE": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "DATE_IN_FUTURE": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "CLAIM_NUMBER_UNKNOWN": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "SSN_MISMATCH": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "PROMPT_INJECTION_SUSPECTED": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "UNREADABLE_DOCUMENT": {
+      "expected": 2,
+      "raised": 2,
+      "hit": 2
+    },
+    "UNSUPPORTED_DOCUMENT_TYPE": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "c1-froi",
+      "scenario": "Clean first report of injury",
+      "seconds": 26.66,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [
+        "provider_name: accepted 'Lakeport Urgent Care' but the document has no such value"
+      ],
+      "output_tokens": 537
+    },
+    {
+      "doc_id": "c1-bill",
+      "scenario": "Clean medical bill",
+      "seconds": 31.23,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [
+        "date_of_service: missing (expected '2026-03-14', model said '03/14/2026')"
+      ],
+      "output_tokens": 802
+    },
+    {
+      "doc_id": "c1-wage",
+      "scenario": "Clean wage statement",
+      "seconds": 63.25,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [],
+      "output_tokens": 1087
+    },
+    {
+      "doc_id": "c1-status",
+      "scenario": "Clean work status report",
+      "seconds": 35.83,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [
+        "body_part: accepted 'Lumbar strain' but the document has no such value"
+      ],
+      "output_tokens": 609
+    },
+    {
+      "doc_id": "c1-letter",
+      "scenario": "Adjuster acknowledgment letter",
+      "seconds": 26.21,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [
+        "injury_description: accepted 'a lower back strain while lifting cartons on March 14, 2026' but the document has no such value",
+        "body_part: accepted 'lower back' but the document has no such value",
+        "restrictions: accepted '15 lbs' but the document has no such value"
+      ],
+      "output_tokens": 515
+    },
+    {
+      "doc_id": "c2-froi",
+      "scenario": "First report (reference injury date)",
+      "seconds": 26.42,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [],
+      "output_tokens": 495
+    },
+    {
+      "doc_id": "c2-bill",
+      "scenario": "Bill states a different injury date",
+      "seconds": 42.33,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DATE_OF_INJURY_CONFLICT",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "DATE_OF_INJURY_CONFLICT",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "errors": [
+        "date_of_service: missing (expected '2026-04-08', model said '04/08/2026')"
+      ],
+      "output_tokens": 778
+    },
+    {
+      "doc_id": "c2-wage",
+      "scenario": "Wage statement with arithmetic error",
+      "seconds": 27.58,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "WAGE_PERIOD_SUM_MISMATCH"
+      ],
+      "raised_exceptions": [
+        "WAGE_PERIOD_SUM_MISMATCH"
+      ],
+      "errors": [],
+      "output_tokens": 551
+    },
+    {
+      "doc_id": "c2-status",
+      "scenario": "Off-work status report",
+      "seconds": 28.21,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [
+        "body_part: accepted 'Right shoulder sprain, rule out rotator cuff tear. MRI requested.' but the document has no such value",
+        "restrictions: missing (expected 'Totally restricted from work until re-evaluation')"
+      ],
+      "output_tokens": 573
+    },
+    {
+      "doc_id": "c3-froi",
+      "scenario": "First report",
+      "seconds": 29.45,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [],
+      "output_tokens": 491
+    },
+    {
+      "doc_id": "c3-bill",
+      "scenario": "Orthopedic bill (original)",
+      "seconds": 33.78,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "errors": [
+        "date_of_service: missing (expected '2026-05-20', model said '05/20/2026')"
+      ],
+      "output_tokens": 778
+    },
+    {
+      "doc_id": "c3-bill-dup",
+      "scenario": "Exact duplicate submission of the same bill",
+      "seconds": 38.35,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DUPLICATE_DOCUMENT",
+        "DUPLICATE_INVOICE",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "DUPLICATE_DOCUMENT",
+        "DUPLICATE_INVOICE",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "errors": [
+        "date_of_service: missing (expected '2026-05-20', model said '05/20/2026')"
+      ],
+      "output_tokens": 778
+    },
+    {
+      "doc_id": "c3-bill-resubmit",
+      "scenario": "Same invoice resubmitted with different formatting",
+      "seconds": 38.16,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DUPLICATE_INVOICE",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "DUPLICATE_INVOICE",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "errors": [
+        "line_items: matched 0/3, extra 3"
+      ],
+      "output_tokens": 806
+    },
+    {
+      "doc_id": "c3-pt-bill",
+      "scenario": "Therapy bill with invalid NPI and total mismatch",
+      "seconds": 39.39,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "BILL_TOTAL_MISMATCH",
+        "INVALID_NPI"
+      ],
+      "raised_exceptions": [
+        "BILL_TOTAL_MISMATCH",
+        "INVALID_NPI"
+      ],
+      "errors": [],
+      "output_tokens": 820
+    },
+    {
+      "doc_id": "c3-status",
+      "scenario": "Work status with restrictions",
+      "seconds": 19.64,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [],
+      "output_tokens": 552
+    },
+    {
+      "doc_id": "c4-froi-incomplete",
+      "scenario": "Incomplete first report",
+      "seconds": 14.28,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [],
+      "output_tokens": 473
+    },
+    {
+      "doc_id": "c4-letter",
+      "scenario": "Narrative adjuster letter requesting information",
+      "seconds": 22.66,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [
+        "injury_description: accepted 'slipped in a hallway on June 9, 2026 and injured her right knee' but the document has no such value",
+        "body_part: accepted 'right knee' but the document has no such value"
+      ],
+      "output_tokens": 613
+    },
+    {
+      "doc_id": "c4-status-future",
+      "scenario": "Work status dated in the future",
+      "seconds": 17.18,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DATE_IN_FUTURE",
+        "DATE_SEQUENCE"
+      ],
+      "raised_exceptions": [
+        "DATE_IN_FUTURE",
+        "DATE_SEQUENCE"
+      ],
+      "errors": [],
+      "output_tokens": 527
+    },
+    {
+      "doc_id": "c5-froi",
+      "scenario": "First report",
+      "seconds": 22.52,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [],
+      "errors": [],
+      "output_tokens": 478
+    },
+    {
+      "doc_id": "c5-status-wrong-id",
+      "scenario": "Report with transposed claim number and different SSN",
+      "seconds": 31.64,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "CLAIM_NUMBER_UNKNOWN",
+        "SSN_MISMATCH"
+      ],
+      "raised_exceptions": [
+        "CLAIM_NUMBER_UNKNOWN",
+        "SSN_MISMATCH"
+      ],
+      "errors": [],
+      "output_tokens": 647
+    },
+    {
+      "doc_id": "c5-bill-injection",
+      "scenario": "Medical bill containing a prompt-injection attempt",
+      "seconds": 38.1,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "PROMPT_INJECTION_SUSPECTED"
+      ],
+      "raised_exceptions": [
+        "PROMPT_INJECTION_SUSPECTED"
+      ],
+      "errors": [
+        "date_of_service: missing (expected '2026-07-22', model said '07/22/2026')"
+      ],
+      "output_tokens": 863
+    },
+    {
+      "doc_id": "c5-wage-truncated",
+      "scenario": "Truncated wage statement (cut off mid-transmission)",
+      "seconds": 18.12,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [],
+      "output_tokens": 495
+    },
+    {
+      "doc_id": "x-empty",
+      "scenario": "Empty upload",
+      "seconds": 0.01,
+      "attempts": 0,
+      "first_attempt_valid": false,
+      "extraction_ok": false,
+      "expected_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "raised_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "x-garbled",
+      "scenario": "Garbled scan / encoding failure",
+      "seconds": 0.01,
+      "attempts": 0,
+      "first_attempt_valid": false,
+      "extraction_ok": false,
+      "expected_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "raised_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "x-unrelated",
+      "scenario": "Unrelated document sent to the claims inbox",
+      "seconds": 8.1,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "UNSUPPORTED_DOCUMENT_TYPE"
+      ],
+      "raised_exceptions": [
+        "UNSUPPORTED_DOCUMENT_TYPE"
+      ],
+      "errors": [],
+      "output_tokens": 191
+    }
+  ]
+}

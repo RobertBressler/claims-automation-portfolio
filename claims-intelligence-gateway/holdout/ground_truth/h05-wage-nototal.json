@@ -1,0 +1,34 @@
+{
+  "document_type": "wage_statement",
+  "claim_number": "WC-2026-005633",
+  "claimant_name": "Gideon Halvorsen",
+  "claimant_ssn_last4": null,
+  "employer_name": "Marrow & Finch Cabinetry LLC",
+  "date_of_injury": "2026-10-14",
+  "injury_description": null,
+  "body_part": null,
+  "date_employer_notified": null,
+  "provider_name": null,
+  "provider_npi": null,
+  "date_of_service": null,
+  "invoice_number": null,
+  "line_items": [],
+  "total_charge": null,
+  "average_weekly_wage": null,
+  "gross_wages": null,
+  "weeks_in_period": 4,
+  "wage_period_amounts": [
+    "1100.00",
+    "1285.63",
+    "1100.00",
+    "880.00"
+  ],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": [
+    "Total and average weekly wage not calculated",
+    "Which calculation method the carrier wants for an employee with less than 13 weeks of service"
+  ]
+}

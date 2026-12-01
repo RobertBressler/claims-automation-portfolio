@@ -1,0 +1,45 @@
+{
+  "document_type": "medical_bill",
+  "claim_number": "WC-2026-004188",
+  "claimant_name": "Marisol Okafor",
+  "claimant_ssn_last4": null,
+  "employer_name": "Bayside Memorial Care Center",
+  "date_of_injury": "2026-04-05",
+  "injury_description": null,
+  "body_part": null,
+  "date_employer_notified": null,
+  "provider_name": "Westmark Orthopedic Associates",
+  "provider_npi": "2345678918",
+  "date_of_service": "2026-04-08",
+  "invoice_number": "WOA-118204",
+  "line_items": [
+    {
+      "cpt": "W1204",
+      "date_of_service": "2026-04-08",
+      "units": 1,
+      "charge": "265.00"
+    },
+    {
+      "cpt": "W3030",
+      "date_of_service": "2026-04-08",
+      "units": 1,
+      "charge": "88.00"
+    },
+    {
+      "cpt": "W4610",
+      "date_of_service": "2026-04-08",
+      "units": 1,
+      "charge": "210.00"
+    }
+  ],
+  "total_charge": "563.00",
+  "average_weekly_wage": null,
+  "gross_wages": null,
+  "weeks_in_period": null,
+  "wage_period_amounts": [],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": []
+}

@@ -1,0 +1,147 @@
+{
+  "name": "Coverage Desk 2 - Build weekday cohort",
+  "active": false,
+  "settings": {
+    "timezone": "America/New_York",
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "note": "Credential is referenced by name only; create it in n8n. No secret is stored in this file."
+  },
+  "nodes": [
+    {
+      "id": "cd2-trigger",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 6 * * 1-5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cd2-call",
+      "name": "POST /internal/cohort",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "notes": "Builds and freezes today's queue; a replay returns already_frozen=true and changes nothing.",
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.COVERAGE_DESK_URL }}/internal/cohort",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_IN_N8N",
+          "name": "Coverage Desk bearer token"
+        }
+      }
+    },
+    {
+      "id": "cd2-ok",
+      "name": "Succeeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "status-ok",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "leftValue": "={{ $response.statusCode ?? ($json.error ? 500 : 200) }}",
+              "rightValue": 300
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cd2-alert",
+      "name": "Alert on failure",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        780,
+        120
+      ],
+      "parameters": {
+        "errorMessage": "=Coverage Desk 2 - Build weekday cohort failed: {{ JSON.stringify($json) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "POST /internal/cohort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST /internal/cohort": {
+      "main": [
+        [
+          {
+            "node": "Succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Succeeded?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Alert on failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "harbor.fnol/2",
+  "meta": {
+    "submissionId": "HT-88412",
+    "submittedAt": "2026-11-05T14:15:00Z"
+  },
+  "employer": {
+    "legalName": "Harborview Logistics",
+    "policy": {
+      "number": "WC-SIM-10021"
+    },
+    "jurisdiction": "FL"
+  },
+  "employee": {
+    "fullName": "Sample, Dana"
+  },
+  "injury": {
+    "occurred": {
+      "year": 2026,
+      "month": 11,
+      "day": 4
+    },
+    "reportedToEmployer": "2026-11-04",
+    "narrative": "Strained lower back moving stock",
+    "bodyParts": [
+      "lower back"
+    ],
+    "description": "strain"
+  },
+  "treatment": {
+    "received": true,
+    "setting": "urgent_care"
+  },
+  "work": {
+    "lostTime": "unknown",
+    "restrictions": {
+      "present": null,
+      "notes": ""
+    },
+    "reducedSchedule": false
+  }
+}

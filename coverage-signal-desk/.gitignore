@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.sqlite3
+*.sqlite3-*
+crm.jsonl
+.env
+.env.*
+*.egg-info/
+build/
+dist/

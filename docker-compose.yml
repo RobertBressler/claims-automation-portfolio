@@ -1,0 +1,54 @@
+# Claims technology portfolio - all three demonstrations plus a landing page.
+#   docker compose up -d --build      then open http://127.0.0.1:8700
+#   docker compose down               (add -v to delete the demo data volumes)
+# Every port is published on 127.0.0.1 only. No credentials are needed for the demonstrations.
+name: claims-portfolio
+
+x-hardening: &hardening
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+services:
+  landing:
+    <<: *hardening
+    build: ./landing
+    ports: ["127.0.0.1:8700:8700"]
+    volumes: ["csd-report:/srv/coverage-signal-desk:ro"]
+    depends_on:
+      coverage-signal-desk: {condition: service_healthy}
+
+  coverage-signal-desk:
+    <<: *hardening
+    build: ./coverage-signal-desk
+    ports: ["127.0.0.1:8701:8701"]
+    environment:
+      COVERAGE_DESK_API_TOKEN: ${COVERAGE_DESK_API_TOKEN:-}   # optional; generated inside the volume if empty
+    volumes: ["csd-data:/data", "csd-report:/data/report"]
+
+  claims-workflow-lab:
+    <<: *hardening
+    build: ./claims-workflow-lab
+    ports: ["127.0.0.1:8741:8741"]
+    volumes: ["cwl-data:/data"]
+
+  claims-intelligence-gateway:
+    <<: *hardening
+    build: ./claims-intelligence-gateway
+    ports: ["127.0.0.1:8765:8765"]
+    # Optional: your own model settings and API key (copy claims-intelligence-gateway/.env.example to .env).
+    env_file:
+      - path: ./claims-intelligence-gateway/.env
+        required: false
+    environment:
+      CIG_DATA_DIR: /data   # pinned: .env.example's relative "var" would override the image default and the root filesystem is read-only
+    extra_hosts: ["host.docker.internal:host-gateway"]   # reach a local model server on this computer
+    volumes: ["cig-data:/data"]
+
+volumes:
+  csd-data:
+  csd-report:
+  cwl-data:
+  cig-data:

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="panel">
+  <div class="panel-head"><h2>Audit trail</h2>
+  {% if chain_ok %}<span class="badge clean">hash chain intact</span>{% else %}<span class="badge block">chain broken at entry {{ bad_seq }}</span>{% endif %}</div>
+  <p class="small muted">Append-only. Each entry carries a keyed hash (HMAC) of the previous one, and the latest hash is kept outside the database, so editing, re-hashing or deleting rows is detectable. Document text and full identifiers are never written here.</p>
+  <table class="grid small">
+    <thead><tr><th>#</th><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Subject</th><th>Detail</th></tr></thead>
+    {% for r in rows %}
+    <tr><td>{{ r.seq }}</td><td>{{ r.at[5:19].replace('T', ' ') }}</td><td>{{ r.actor }}</td><td>{{ r.action }}</td><td>{{ r.subject or '' }}</td><td class="mono">{{ r.detail[:220] }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "_BMeta": {
+      "additionalProperties": true,
+      "properties": {
+        "submissionId": {
+          "minLength": 3,
+          "title": "Submissionid",
+          "type": "string"
+        },
+        "submittedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Submittedat"
+        }
+      },
+      "required": [
+        "submissionId"
+      ],
+      "title": "_BMeta",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "description": "SIMULATED nested feed (\"Harbor TPA\", fictional). ISO or {year,month,day} dates; yes/no/unknown strings.",
+  "properties": {
+    "employee": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Employee",
+      "type": "object"
+    },
+    "employer": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Employer",
+      "type": "object"
+    },
+    "injury": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Injury",
+      "type": "object"
+    },
+    "meta": {
+      "$ref": "#/$defs/_BMeta"
+    },
+    "schema": {
+      "pattern": "^harbor\\.fnol/\\d+$",
+      "title": "Schema",
+      "type": "string"
+    },
+    "treatment": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Treatment",
+      "type": "object"
+    },
+    "work": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Work",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "meta"
+  ],
+  "title": "CarrierB",
+  "type": "object"
+}

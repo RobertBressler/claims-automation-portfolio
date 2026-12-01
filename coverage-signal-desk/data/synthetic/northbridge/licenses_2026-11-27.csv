@@ -1,0 +1,43 @@
+license_no,license_type,holder_kind,legal_name,dba,entity_id,phone,street,city,postal,status,effective_date,expiration_date
+PC01000,PC,business,Granite Plumbing Group Inc,,NB-E4000000,(201) 555-0163,3880 Beacon Ave,Easton Bay,00013,ACTIVE,2026-11-28,2028-11-27
+EC01001,EC,business,Norcross Electric Inc,,NB-E4000001,(201) 555-0160,955 Lantern Ave,Easton Bay,00013,ACTIVE,2026-11-21,2028-11-20
+MC01002,MC,business,Cedar Air & Heat Inc,,NB-E4000002,(201) 555-0151,4212 Foundry Ave,Harlow,00011,ACTIVE,2026-11-14,2028-11-13
+RC01003,RC,business,Larkspur Roofing LLC,,NB-E4000003,(201) 555-0121,7733 Mill Way,Pine Hollow,00012,ACTIVE,2026-11-07,2028-11-06
+PC01004,PC,business,Meadowlark Plumbing Co,,NB-E4000004,(201) 555-0184,1759 Ferry St,Easton Bay,00013,ACTIVE,2026-11-27,2028-11-26
+EC01005,EC,business,Juniper Electric Co,,NB-E4000005,(201) 555-0146,9154 Quarry Rd,Pine Hollow,00012,ACTIVE,2026-11-20,2028-11-19
+MC01006,MC,business,Ironwood Air & Heat Group Inc,,NB-E4000006,(201) 555-0169,4110 Ferry Way,Harlow,00011,ACTIVE,2026-11-13,2028-11-12
+RC01007,RC,business,Northstar Roofing Co,,NB-E4000007,(201) 555-0188,4119 Beacon Ln,Pine Hollow,00012,ACTIVE,2026-11-06,2028-11-05
+PC01008,PC,business,Quill Plumbing LLC,,NB-E4000008,(201) 555-0191,6201 Mill Rd,Easton Bay,00013,ACTIVE,2026-11-26,2028-11-25
+EC01009,EC,business,Harbor Electric Group Inc,,NB-E4000009,(201) 555-0156,6168 Quarry Ln,Pine Hollow,00012,ACTIVE,2026-11-19,2028-11-18
+MC01010,MC,business,Silverline Air & Heat Co,,NB-E4000010,(201) 555-0112,3778 Quarry Ave,Easton Bay,00013,ACTIVE,2026-11-12,2028-11-11
+RC01011,RC,business,Bluewater Roofing LLC,,NB-E4000011,(201) 555-0140,8363 Orchard Rd,Easton Bay,00013,ACTIVE,2026-11-05,2028-11-04
+PC01012,PC,business,Westbrook Plumbing LLC,,NB-E4000012,(201) 555-0183,1458 Beacon Ave,Marrow Creek,00014,ACTIVE,2026-11-25,2028-11-24
+EC01013,EC,business,Sable Electric Services LLC,,NB-E4000013,(201) 555-0109,6874 Foundry St,Easton Bay,00013,ACTIVE,2026-11-18,2028-11-17
+MC01014,MC,business,Alder Air & Heat Services LLC,,NB-E4000014,(201) 555-0164,6940 Orchard Ave,Pine Hollow,00012,ACTIVE,2026-11-11,2028-11-10
+RC01015,RC,business,Vale Roofing Services LLC,,NB-E4000015,(201) 555-0132,4435 Tidewater Way,Pine Hollow,00012,ACTIVE,2026-11-04,2028-11-03
+PC01016,PC,business,Summit Plumbing Group Inc,,NB-E4000016,(201) 555-0108,4809 Kiln St,Easton Bay,00013,ACTIVE,2026-11-24,2028-11-23
+EC01017,EC,business,Bramble Electric Co,,NB-E4000017,(201) 555-0173,6112 Kiln Ave,Pine Hollow,00012,ACTIVE,2026-11-17,2028-11-16
+MC01018,MC,business,Cobalt Air & Heat Co,,NB-E4000018,(201) 555-0129,4665 Foundry Ave,Marrow Creek,00014,ACTIVE,2026-11-10,2028-11-09
+RC01019,RC,business,Stonegate Roofing Co,,NB-E4000019,(201) 555-0179,6976 Foundry St,Pine Hollow,00012,ACTIVE,2026-11-03,2028-11-02
+PC01020,PC,business,Foxglove Plumbing Group Inc,,NB-E4000020,(201) 555-0148,3079 Foundry Rd,Marrow Creek,00014,ACTIVE,2024-06-13,2028-06-12
+EC01021,EC,business,Dunmore Electric LLC,,NB-E4000021,(201) 555-0105,1012 Orchard Ave,Marrow Creek,00014,ACTIVE,2024-05-04,2028-05-03
+MC01022,MC,business,Umber Air & Heat Inc,,NB-E4000022,(201) 555-0192,4465 Lantern Way,Pine Hollow,00012,ACTIVE,2024-03-25,2028-03-24
+RC01023,RC,business,Millbrook Roofing Co,,NB-E4000023,(201) 555-0149,1932 Kiln Rd,Harlow,00011,ACTIVE,2024-02-14,2028-02-13
+PC01024,PC,business,Fairhaven Plumbing Inc,,NB-E4000024,(201) 555-0137,6893 Tidewater Ln,Pine Hollow,00012,ACTIVE,2024-01-05,2028-01-04
+EC01025,EC,business,Keystone Electric Services LLC,,NB-E4000025,(201) 555-0158,122 Tidewater Way,Easton Bay,00013,ACTIVE,2023-11-26,2027-11-25
+PC01026,PC,business,Redfern Plumbing LLC,,NB-E4000026,(201) 555-0171,6080 Lantern Rd,Harlow,00011,REINSTATED,2026-11-25,2028-11-24
+EC01027,EC,business,Osprey Electric LLC,,NB-E4000027,(201) 555-0114,7369 Foundry Rd,Harlow,00011,REINSTATED,2026-11-25,2028-11-24
+MC01028,MC,business,Kestrel Air & Heat Inc,,NB-E4000028,(201) 555-0181,8205 Beacon St,Harlow,00011,REINSTATED,2026-11-25,2028-11-24
+PC01029,PC,individual,Pembrook J. Example,,,(201) 555-0142,8026 Mill Ln,Pine Hollow,00012,ACTIVE,2026-11-24,2028-11-23
+EC01030,EC,individual,Inkwell J. Example,,,(201) 555-0143,455 Kiln Ave,Pine Hollow,00012,ACTIVE,2026-11-24,2028-11-23
+MC01031,MC,individual,Linden J. Example,,,(201) 555-0141,728 Beacon St,Pine Hollow,00012,ACTIVE,2026-11-24,2028-11-23
+RC01032,RC,individual,Thistle J. Example,,,(201) 555-0193,4914 Quarry Ln,Harlow,00011,ACTIVE,2026-11-24,2028-11-23
+PC01033,PC,applicant,Oakmont Plumbing Co,,,(201) 555-0155,2464 Orchard Rd,Harlow,00011,ACTIVE,2026-11-27,2028-11-26
+EC01034,EC,applicant,Elmstead Electric Co,,,(201) 555-0161,1966 Cooper Ln,Marrow Creek,00014,ACTIVE,2026-11-27,2028-11-26
+GC01035,GC,business,Ridge Builders LLC,,NB-E4000035,(201) 555-0145,5715 Foundry Ave,Harlow,00011,ACTIVE,2026-11-26,2028-11-25
+PC01036,PC,business,Pinecrest Plumbing Group Inc,,NB-E4000036,(201) 555-0168,761 Tidewater Ln,Marrow Creek,00014,ACTIVE,2026-10-17,2028-10-16
+EC01037,EC,business,Maple Electric LLC,,NB-E4000037,,2611 Kiln Ave,Easton Bay,00013,ACTIVE,2026-11-21,2028-11-20
+RC01038,RC,business,Glenrock Roofing Services LLC,,NB-E4000038,(201) 555-0127,4486 Tidewater St,Marrow Creek,00014,ACTIVE,2026-11-18,2028-11-17
+PC01039,PC,business,Copper Plumbing & Mechanical LLC,,NB-E4000039,(201) 555-0147,4269 Beacon Ave,Harlow,00011,ACTIVE,2026-11-14,2028-11-13
+MC01040,MC,business,Copper Plumbing & Mechanical LLC,,NB-E4000039,(201) 555-0136,950 Ferry Way,Harlow,00011,ACTIVE,2026-11-17,2028-11-16
+EC01041,EC,business,Rowan Electric LLC,,,(201) 555-0163,955 Lantern Ave,Easton Bay,00013,ACTIVE,2026-11-26,2028-11-25

@@ -1,0 +1,45 @@
+{
+  "document_type": "medical_bill",
+  "claim_number": "WC-2026-005633",
+  "claimant_name": "Gideon Halvorsen",
+  "claimant_ssn_last4": null,
+  "employer_name": "Marrow & Finch Cabinetry LLC",
+  "date_of_injury": "2026-10-14",
+  "injury_description": null,
+  "body_part": null,
+  "date_employer_notified": null,
+  "provider_name": "Cedar Hollow Hand & Upper Extremity Clinic",
+  "provider_npi": "1973004561",
+  "date_of_service": "2026-10-21",
+  "invoice_number": "CH-58214",
+  "line_items": [
+    {
+      "cpt": "99213",
+      "date_of_service": "2026-10-21",
+      "units": 1,
+      "charge": "116.00"
+    },
+    {
+      "cpt": "73110",
+      "date_of_service": "2026-10-21",
+      "units": 1,
+      "charge": "90.00"
+    },
+    {
+      "cpt": "29075",
+      "date_of_service": "2026-10-21",
+      "units": 1,
+      "charge": "148.00"
+    }
+  ],
+  "total_charge": "354.00",
+  "average_weekly_wage": null,
+  "gross_wages": null,
+  "weeks_in_period": null,
+  "wage_period_amounts": [],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": []
+}

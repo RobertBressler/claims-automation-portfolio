@@ -1,0 +1,25 @@
+{
+  "applied_answers": [],
+  "claim_id": "CLM-EXAMPLE0001",
+  "event_id": "evt-example-0003",
+  "handoff": null,
+  "late": false,
+  "next_action": {
+    "action": "ask_question",
+    "audio_ref": null,
+    "expects": "yes_no",
+    "prompt_text": "Are you working fewer hours, or earning less, than before the injury?",
+    "question_id": "reduced_hours"
+  },
+  "replayed": false,
+  "routing": {
+    "open_escalations": [],
+    "route": "potentially_medical_only_pending_review",
+    "route_label": "Potentially medical-only - pending human review (no concern raised so far; not a classification)",
+    "rule_version": "2026.11.30-demo.1",
+    "signals": []
+  },
+  "schema_version": "1.0",
+  "session_id": "SES-EXAMPLE0001",
+  "session_state": "active"
+}

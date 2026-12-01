@@ -1,0 +1,17 @@
+.venv/
+var/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.sqlite3
+*.sqlite3-*
+*.db
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.onnx
+*.bin
+recordings/
+node_modules/

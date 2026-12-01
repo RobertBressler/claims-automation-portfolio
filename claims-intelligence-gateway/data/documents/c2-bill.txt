@@ -1,0 +1,18 @@
+ITEMIZED BILL FOR SERVICES
+Westmark Orthopedic Associates
+NPI: 2345678918
+1400 Medical Center Blvd, Port Alder, WM 55034
+Statement #: WOA-118204
+
+Patient: Marisol Okafor
+Claim Number: WC-2026-004188
+Employer: Bayside Memorial Care Center
+Date of Injury: 04/05/2026
+Insurance: Harborline Mutual Insurance Company (fictional)
+
+DOS          Code    Description                                   Units   Amount
+04/08/2026   W1204   New patient clinic visit - extended           1       $265.00
+04/08/2026   W3030   Shoulder X-ray                                1       $88.00
+04/08/2026   W4610   Joint injection - large joint                 1       $210.00
+
+TOTAL: $563.00

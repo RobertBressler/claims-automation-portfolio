@@ -1,0 +1,40 @@
+[project]
+name = "claims-workflow-lab"
+version = "0.1.0"
+description = "Synthetic workers' compensation intake workbench and voice interviewer (portfolio demo; no real claims)."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { file = "LICENSE" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.9",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+# Local speech (CPU). Omit for the text-only demo: `uv sync` without `--extra speech`.
+speech = [
+    "faster-whisper>=1.1",
+    "kokoro-onnx>=0.4",
+    "soundfile>=0.12",
+    # faster-whisper 1.2.1 calls av.open(metadata_errors=...), removed in PyAV 19
+    "av>=14,<19",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "playwright>=1.48"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claims_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["audio: needs local speech models (run with ./lab test-audio)"]
+addopts = "-q -m 'not audio'"

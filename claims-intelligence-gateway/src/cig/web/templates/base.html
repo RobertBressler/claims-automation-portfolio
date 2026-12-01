@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if busy %}<meta http-equiv="refresh" content="4">{% endif %}
+<title>{% block title %}Claims Intelligence Gateway{% endblock %}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">CIG</span> Claims Intelligence Gateway <span class="tag">Synthetic data · demonstration</span></div>
+  <nav>
+    <a href="/" class="{{ 'on' if request.url.path == '/' }}">Inbox</a>
+    <a href="/?view=queue">Review queue</a>
+    <a href="/transactions" class="{{ 'on' if request.url.path.startswith('/transactions') }}">Claims system postings</a>
+    <a href="/audit" class="{{ 'on' if request.url.path.startswith('/audit') }}">Audit trail</a>
+    <a href="/reference" class="{{ 'on' if request.url.path.startswith('/reference') }}">Reference</a>
+  </nav>
+  <div class="who">
+    {% if user %}
+      <span>{{ user.name }} · {{ user.title }}</span>
+      <form method="post" action="/logout"><button class="link">Sign out</button></form>
+    {% else %}
+      <form method="post" action="/login" class="inline">
+        <select name="user" aria-label="Demo user"><option value="a.rivera">Alex Rivera (Adjuster)</option><option value="k.osei">Kim Osei (Supervisor)</option></select>
+        <button title="Demo identity selector - not real authentication">Sign in (demo)</button>
+      </form>
+    {% endif %}
+  </div>
+</header>
+{% if provider.is_live %}
+<div class="mode live">LIVE MODEL · <strong>{{ provider.model }}</strong> via {{ provider.name.replace('_', '-') }}{% if not provider.is_remote %} (runs on this machine; documents do not leave it){% endif %}. Every value is checked against the document before an adjuster sees it.</div>
+{% else %}
+<div class="mode mock">MOCK MODE · extraction by a deterministic pattern matcher, <strong>not a language model</strong>. Start a model with <code>./cig model-start</code> and set <code>CIG_LLM_PROVIDER</code> to see live AI extraction.{% if provider_error %} <span class="err">Configured provider refused: {{ provider_error }}</span>{% endif %}</div>
+{% endif %}
+{% if flash %}<div class="flash ok">{{ flash }}</div>{% endif %}
+{% if error %}<div class="flash bad">{{ error }}</div>{% endif %}
+<main>{% block body %}{% endblock %}</main>
+<footer>All people, employers, claims, providers and amounts are fictional. The model proposes; a licensed adjuster decides. No payments, reserves, treatment authorisations or compensability decisions are made by this system.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

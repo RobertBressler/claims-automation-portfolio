@@ -1,0 +1,8 @@
+WORK STATUS REPORT
+Summit Occupational Health     NPI: 4567891237
+Patient: Priya Raman     Claim No.: WC-2026-004251
+Employer: Northfield Unified School District (fictional)
+Date of Visit: 06/11/2026
+Work Status: FULL DUTY - no restrictions
+Effective: 06/11/2027
+Next evaluation: as needed

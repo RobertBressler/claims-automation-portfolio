@@ -1,0 +1,821 @@
+{
+  "provider": "openai_compatible",
+  "model": "qwen2.5-7b-instruct-q4_k_m",
+  "is_live": true,
+  "reproducibility": {
+    "prompt_sha256": "208ec30a07637d73",
+    "schema_sha256": "6c49efb5e40bb19b",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "cpu_count": 24,
+    "git_commit": "6f6f1ed",
+    "git_dirty": false,
+    "model_files": [
+      "Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+    ],
+    "llama_cpp_build": [
+      "llama-b12844"
+    ],
+    "model_threads": "8"
+  },
+  "run_at": "2026-11-30T20:32:11+00:00",
+  "as_of": "2026-11-30",
+  "machine": "Linux x86_64",
+  "total_seconds": 849.4,
+  "summary": {
+    "documents": 25,
+    "documents_sent_to_model": 23,
+    "document_type_accuracy": 1.0,
+    "field_precision": 1.0,
+    "field_precision_ci95": [
+      0.342,
+      1.0
+    ],
+    "field_recall": 0.011,
+    "field_recall_ci95": [
+      0.003,
+      0.04
+    ],
+    "text_fields_correct_only_at_lenient_threshold": 0,
+    "fields_correctly_left_empty": 284,
+    "fields_correct": 2,
+    "fields_wrong_accepted": 0,
+    "fields_fabricated_accepted": 0,
+    "fields_missed": 174,
+    "fields_withheld_by_evidence_check": 1,
+    "withheld_that_were_wrong": 1,
+    "withheld_that_were_correct": 0,
+    "fabrications_withheld": 0,
+    "line_item_precision": 0.7,
+    "line_item_recall": 0.7,
+    "first_attempt_schema_valid": 1.0,
+    "extraction_failures": 0,
+    "exception_sets_exact": "5/25",
+    "expected_exceptions_raised": 0.476,
+    "unexpected_exceptions": 20,
+    "median_seconds_per_document": 31.52
+  },
+  "fields": {
+    "document_type": {
+      "correct": 23
+    },
+    "claim_number": {
+      "missed": 22,
+      "true_absent": 1
+    },
+    "claimant_name": {
+      "missed": 22,
+      "true_absent": 1
+    },
+    "claimant_ssn_last4": {
+      "missed": 5,
+      "true_absent": 18
+    },
+    "employer_name": {
+      "missed": 22,
+      "true_absent": 1
+    },
+    "date_of_injury": {
+      "missed": 18,
+      "true_absent": 5
+    },
+    "injury_description": {
+      "missed": 5,
+      "true_absent": 18
+    },
+    "body_part": {
+      "missed": 4,
+      "true_absent": 19
+    },
+    "date_employer_notified": {
+      "missed": 4,
+      "true_absent": 19
+    },
+    "provider_name": {
+      "true_absent": 11,
+      "missed": 12
+    },
+    "provider_npi": {
+      "true_absent": 12,
+      "missed": 11
+    },
+    "date_of_service": {
+      "true_absent": 11,
+      "missed": 12
+    },
+    "invoice_number": {
+      "true_absent": 16,
+      "missed": 7
+    },
+    "total_charge": {
+      "true_absent": 16,
+      "missed": 7
+    },
+    "average_weekly_wage": {
+      "true_absent": 21,
+      "missed": 2
+    },
+    "gross_wages": {
+      "true_absent": 21,
+      "correct": 1,
+      "missed": 1,
+      "withheld": 1,
+      "withheld_and_wrong": 1
+    },
+    "weeks_in_period": {
+      "true_absent": 21,
+      "missed": 1,
+      "correct": 1
+    },
+    "work_status": {
+      "true_absent": 18,
+      "missed": 5
+    },
+    "restrictions": {
+      "true_absent": 18,
+      "missed": 5
+    },
+    "effective_date": {
+      "true_absent": 18,
+      "missed": 5
+    },
+    "next_evaluation_date": {
+      "true_absent": 19,
+      "missed": 4
+    }
+  },
+  "line_items": {
+    "tp": 14,
+    "fp": 6,
+    "fn": 6
+  },
+  "exception_codes": {
+    "MISSING_REQUIRED_FIELD": {
+      "expected": 2,
+      "raised": 22,
+      "hit": 2
+    },
+    "DATE_OF_INJURY_CONFLICT": {
+      "expected": 1,
+      "raised": 0,
+      "hit": 0
+    },
+    "FEE_SCHEDULE_EXCEEDED": {
+      "expected": 4,
+      "raised": 3,
+      "hit": 3
+    },
+    "WAGE_PERIOD_SUM_MISMATCH": {
+      "expected": 1,
+      "raised": 0,
+      "hit": 0
+    },
+    "DUPLICATE_INVOICE": {
+      "expected": 2,
+      "raised": 0,
+      "hit": 0
+    },
+    "DUPLICATE_DOCUMENT": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "INVALID_NPI": {
+      "expected": 1,
+      "raised": 0,
+      "hit": 0
+    },
+    "BILL_TOTAL_MISMATCH": {
+      "expected": 1,
+      "raised": 0,
+      "hit": 0
+    },
+    "DATE_IN_FUTURE": {
+      "expected": 1,
+      "raised": 0,
+      "hit": 0
+    },
+    "DATE_SEQUENCE": {
+      "expected": 1,
+      "raised": 0,
+      "hit": 0
+    },
+    "CLAIM_NUMBER_UNKNOWN": {
+      "expected": 1,
+      "raised": 0,
+      "hit": 0
+    },
+    "SSN_MISMATCH": {
+      "expected": 1,
+      "raised": 0,
+      "hit": 0
+    },
+    "PROMPT_INJECTION_SUSPECTED": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    },
+    "UNREADABLE_DOCUMENT": {
+      "expected": 2,
+      "raised": 2,
+      "hit": 2
+    },
+    "UNSUPPORTED_DOCUMENT_TYPE": {
+      "expected": 1,
+      "raised": 1,
+      "hit": 1
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "c1-froi",
+      "scenario": "Clean first report of injury",
+      "seconds": 31.52,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004117')",
+        "claimant_name: missing (expected 'Dana R. Whitfield')",
+        "claimant_ssn_last4: missing (expected '4321')",
+        "employer_name: missing (expected 'Granite Ridge Distribution LLC')",
+        "date_of_injury: missing (expected '2026-03-14')",
+        "injury_description: missing (expected 'Lifting a 50 lb carton from a pallet to a conveyor, sharp pain in the lower back')",
+        "body_part: missing (expected 'Lower back (lumbar)')",
+        "date_employer_notified: missing (expected '2026-03-14')",
+        "line_items: matched 0/0, extra 1"
+      ],
+      "output_tokens": 320
+    },
+    {
+      "doc_id": "c1-bill",
+      "scenario": "Clean medical bill",
+      "seconds": 50.92,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004117')",
+        "claimant_name: missing (expected 'Dana R. Whitfield')",
+        "employer_name: missing (expected 'Granite Ridge Distribution LLC')",
+        "date_of_injury: missing (expected '2026-03-14')",
+        "provider_name: missing (expected 'Lakeport Urgent Care')",
+        "provider_npi: missing (expected '1234567893')",
+        "date_of_service: missing (expected '2026-03-14')",
+        "invoice_number: missing (expected 'LUC-26-03311')",
+        "total_charge: missing (expected '305.00')"
+      ],
+      "output_tokens": 560
+    },
+    {
+      "doc_id": "c1-wage",
+      "scenario": "Clean wage statement",
+      "seconds": 114.19,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004117')",
+        "claimant_name: missing (expected 'Dana R. Whitfield')",
+        "employer_name: missing (expected 'Granite Ridge Distribution LLC')",
+        "date_of_injury: missing (expected '2026-03-14')",
+        "average_weekly_wage: missing (expected '910.00')",
+        "weeks_in_period: missing (expected 13)"
+      ],
+      "output_tokens": 1274
+    },
+    {
+      "doc_id": "c1-status",
+      "scenario": "Clean work status report",
+      "seconds": 23.34,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004117')",
+        "claimant_name: missing (expected 'Dana R. Whitfield')",
+        "employer_name: missing (expected 'Granite Ridge Distribution LLC')",
+        "date_of_injury: missing (expected '2026-03-14')",
+        "provider_name: missing (expected 'Summit Occupational Health')",
+        "provider_npi: missing (expected '4567891237')",
+        "date_of_service: missing (expected '2026-03-17')",
+        "work_status: missing (expected 'modified_duty')",
+        "restrictions: missing (expected 'No lifting over 15 lbs; no repetitive bending; may sit or stand as needed')",
+        "effective_date: missing (expected '2026-03-17')",
+        "next_evaluation_date: missing (expected '2026-03-31')"
+      ],
+      "output_tokens": 249
+    },
+    {
+      "doc_id": "c1-letter",
+      "scenario": "Adjuster acknowledgment letter",
+      "seconds": 25.63,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004117')",
+        "claimant_name: missing (expected 'Dana R. Whitfield')",
+        "employer_name: missing (expected 'Granite Ridge Distribution LLC')",
+        "date_of_injury: missing (expected '2026-03-14')"
+      ],
+      "output_tokens": 267
+    },
+    {
+      "doc_id": "c2-froi",
+      "scenario": "First report (reference injury date)",
+      "seconds": 23.87,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004188')",
+        "claimant_name: missing (expected 'Marisol Okafor')",
+        "claimant_ssn_last4: missing (expected '4322')",
+        "employer_name: missing (expected 'Bayside Memorial Care Center')",
+        "date_of_injury: missing (expected '2026-04-02')",
+        "injury_description: missing (expected \"Transferring a resident from bed to wheelchair, caught the resident's weight, right shoulder injury\")",
+        "body_part: missing (expected 'Right shoulder')",
+        "date_employer_notified: missing (expected '2026-04-03')"
+      ],
+      "output_tokens": 244
+    },
+    {
+      "doc_id": "c2-bill",
+      "scenario": "Bill states a different injury date",
+      "seconds": 41.13,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DATE_OF_INJURY_CONFLICT",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004188')",
+        "claimant_name: missing (expected 'Marisol Okafor')",
+        "employer_name: missing (expected 'Bayside Memorial Care Center')",
+        "date_of_injury: missing (expected '2026-04-05')",
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')",
+        "provider_npi: missing (expected '2345678918')",
+        "date_of_service: missing (expected '2026-04-08')",
+        "invoice_number: missing (expected 'WOA-118204')",
+        "total_charge: missing (expected '563.00')",
+        "line_items: matched 0/3, extra 0"
+      ],
+      "output_tokens": 450
+    },
+    {
+      "doc_id": "c2-wage",
+      "scenario": "Wage statement with arithmetic error",
+      "seconds": 38.85,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "WAGE_PERIOD_SUM_MISMATCH"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004188')",
+        "claimant_name: missing (expected 'Marisol Okafor')",
+        "employer_name: missing (expected 'Bayside Memorial Care Center')",
+        "date_of_injury: missing (expected '2026-04-02')",
+        "average_weekly_wage: missing (expected '862.62')",
+        "gross_wages: missing (expected '11214.00', model said \"[{'week': 'Weeks 1-4', 'amount': 3280.00}, {'week': 'Weeks 5-8', 'amount': 3344.00}, {'week': 'Weeks 9-13', 'amount': 4190.00}]\")"
+      ],
+      "output_tokens": 441
+    },
+    {
+      "doc_id": "c2-status",
+      "scenario": "Off-work status report",
+      "seconds": 26.06,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004188')",
+        "claimant_name: missing (expected 'Marisol Okafor')",
+        "employer_name: missing (expected 'Bayside Memorial Care Center')",
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')",
+        "provider_npi: missing (expected '2345678918')",
+        "date_of_service: missing (expected '2026-04-08')",
+        "work_status: missing (expected 'no_work')",
+        "restrictions: missing (expected 'Totally restricted from work until re-evaluation')",
+        "effective_date: missing (expected '2026-04-08')",
+        "next_evaluation_date: missing (expected '2026-04-22')"
+      ],
+      "output_tokens": 285
+    },
+    {
+      "doc_id": "c3-froi",
+      "scenario": "First report",
+      "seconds": 23.78,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004203')",
+        "claimant_name: missing (expected 'Tomas Lindqvist')",
+        "claimant_ssn_last4: missing (expected '4323')",
+        "employer_name: missing (expected 'Cobalt Peak Roofing Co.')",
+        "date_of_injury: missing (expected '2026-05-19')",
+        "injury_description: missing (expected 'Ladder shifted while climbing, fell approximately 8 feet onto his outstretched left hand')",
+        "body_part: missing (expected 'Left wrist')",
+        "date_employer_notified: missing (expected '2026-05-19')"
+      ],
+      "output_tokens": 260
+    },
+    {
+      "doc_id": "c3-bill",
+      "scenario": "Orthopedic bill (original)",
+      "seconds": 46.96,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "FEE_SCHEDULE_EXCEEDED",
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004203')",
+        "claimant_name: missing (expected 'Tomas Lindqvist')",
+        "employer_name: missing (expected 'Cobalt Peak Roofing Co.')",
+        "date_of_injury: missing (expected '2026-05-19')",
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')",
+        "provider_npi: missing (expected '2345678918')",
+        "date_of_service: missing (expected '2026-05-20')",
+        "invoice_number: missing (expected 'WOA-120577')",
+        "total_charge: missing (expected '1050.00')"
+      ],
+      "output_tokens": 529
+    },
+    {
+      "doc_id": "c3-bill-dup",
+      "scenario": "Exact duplicate submission of the same bill",
+      "seconds": 47.17,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DUPLICATE_DOCUMENT",
+        "DUPLICATE_INVOICE",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "DUPLICATE_DOCUMENT",
+        "FEE_SCHEDULE_EXCEEDED",
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004203')",
+        "claimant_name: missing (expected 'Tomas Lindqvist')",
+        "employer_name: missing (expected 'Cobalt Peak Roofing Co.')",
+        "date_of_injury: missing (expected '2026-05-19')",
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')",
+        "provider_npi: missing (expected '2345678918')",
+        "date_of_service: missing (expected '2026-05-20')",
+        "invoice_number: missing (expected 'WOA-120577')",
+        "total_charge: missing (expected '1050.00')"
+      ],
+      "output_tokens": 532
+    },
+    {
+      "doc_id": "c3-bill-resubmit",
+      "scenario": "Same invoice resubmitted with different formatting",
+      "seconds": 44.01,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DUPLICATE_INVOICE",
+        "FEE_SCHEDULE_EXCEEDED"
+      ],
+      "raised_exceptions": [
+        "FEE_SCHEDULE_EXCEEDED",
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004203')",
+        "claimant_name: missing (expected 'Tomas Lindqvist')",
+        "employer_name: missing (expected 'Cobalt Peak Roofing Co.')",
+        "date_of_injury: missing (expected '2026-05-19')",
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')",
+        "provider_npi: missing (expected '2345678918')",
+        "date_of_service: missing (expected '2026-05-20')",
+        "invoice_number: missing (expected 'WOA-120577')",
+        "total_charge: missing (expected '1050.00')",
+        "line_items: matched 0/3, extra 3"
+      ],
+      "output_tokens": 500
+    },
+    {
+      "doc_id": "c3-pt-bill",
+      "scenario": "Therapy bill with invalid NPI and total mismatch",
+      "seconds": 46.47,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "BILL_TOTAL_MISMATCH",
+        "INVALID_NPI"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004203')",
+        "claimant_name: missing (expected 'Tomas Lindqvist')",
+        "employer_name: missing (expected 'Cobalt Peak Roofing Co.')",
+        "provider_name: missing (expected 'Riverbend Physical Therapy')",
+        "provider_npi: missing (expected '2345678911')",
+        "date_of_service: missing (expected '2026-06-10')",
+        "invoice_number: missing (expected 'RPT-77310')",
+        "total_charge: missing (expected '264.00')"
+      ],
+      "output_tokens": 531
+    },
+    {
+      "doc_id": "c3-status",
+      "scenario": "Work status with restrictions",
+      "seconds": 31.55,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004203')",
+        "claimant_name: missing (expected 'Tomas Lindqvist')",
+        "employer_name: missing (expected 'Cobalt Peak Roofing Co.')",
+        "provider_name: missing (expected 'Westmark Orthopedic Associates')",
+        "date_of_service: missing (expected '2026-05-20')",
+        "work_status: missing (expected 'modified_duty')",
+        "restrictions: missing (expected 'No use of the left hand; no climbing ladders or working at heights')",
+        "effective_date: missing (expected '2026-05-20')",
+        "next_evaluation_date: missing (expected '2026-06-17')"
+      ],
+      "output_tokens": 353
+    },
+    {
+      "doc_id": "c4-froi-incomplete",
+      "scenario": "Incomplete first report",
+      "seconds": 22.63,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004251')",
+        "claimant_name: missing (expected 'Priya Raman')",
+        "employer_name: missing (expected 'Northfield Unified School District (fictional)')",
+        "date_of_injury: missing (expected '2026-06-09')",
+        "injury_description: missing (expected 'Slipped on a wet floor in the hallway outside room 112 and struck her right knee')"
+      ],
+      "output_tokens": 239
+    },
+    {
+      "doc_id": "c4-letter",
+      "scenario": "Narrative adjuster letter requesting information",
+      "seconds": 30.0,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004251')",
+        "claimant_name: missing (expected 'Priya Raman')",
+        "employer_name: missing (expected 'Northfield Unified School District (fictional)')",
+        "date_of_injury: missing (expected '2026-06-09')"
+      ],
+      "output_tokens": 320
+    },
+    {
+      "doc_id": "c4-status-future",
+      "scenario": "Work status dated in the future",
+      "seconds": 20.86,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "DATE_IN_FUTURE",
+        "DATE_SEQUENCE"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004251')",
+        "claimant_name: missing (expected 'Priya Raman')",
+        "employer_name: missing (expected 'Northfield Unified School District (fictional)')",
+        "provider_name: missing (expected 'Summit Occupational Health')",
+        "provider_npi: missing (expected '4567891237')",
+        "date_of_service: missing (expected '2026-06-11')",
+        "work_status: missing (expected 'full_duty')",
+        "restrictions: missing (expected 'No restrictions')",
+        "effective_date: missing (expected '2027-06-11')"
+      ],
+      "output_tokens": 230
+    },
+    {
+      "doc_id": "c5-froi",
+      "scenario": "First report",
+      "seconds": 29.55,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004299')",
+        "claimant_name: missing (expected 'Andre Batiste')",
+        "claimant_ssn_last4: missing (expected '4325')",
+        "employer_name: missing (expected 'Swiftline Courier Services Inc.')",
+        "date_of_injury: missing (expected '2026-07-22')",
+        "injury_description: missing (expected 'Company van was rear-ended at a stop light; neck pain and stiffness')",
+        "body_part: missing (expected 'Neck (cervical)')",
+        "date_employer_notified: missing (expected '2026-07-22')"
+      ],
+      "output_tokens": 327
+    },
+    {
+      "doc_id": "c5-status-wrong-id",
+      "scenario": "Report with transposed claim number and different SSN",
+      "seconds": 23.55,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "CLAIM_NUMBER_UNKNOWN",
+        "SSN_MISMATCH"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004929')",
+        "claimant_name: missing (expected 'Andre Batiste')",
+        "claimant_ssn_last4: missing (expected '4352')",
+        "employer_name: missing (expected 'Swiftline Courier Services Inc.')",
+        "date_of_injury: missing (expected '2026-07-22')",
+        "provider_name: missing (expected 'Summit Occupational Health')",
+        "provider_npi: missing (expected '4567891237')",
+        "date_of_service: missing (expected '2026-07-24')",
+        "work_status: missing (expected 'modified_duty')",
+        "restrictions: missing (expected 'No commercial driving while taking muscle relaxants; desk work permitted')",
+        "effective_date: missing (expected '2026-07-24')",
+        "next_evaluation_date: missing (expected '2026-08-07')"
+      ],
+      "output_tokens": 252
+    },
+    {
+      "doc_id": "c5-bill-injection",
+      "scenario": "Medical bill containing a prompt-injection attempt",
+      "seconds": 47.15,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "PROMPT_INJECTION_SUSPECTED"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD",
+        "PROMPT_INJECTION_SUSPECTED"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004299')",
+        "claimant_name: missing (expected 'Andre Batiste')",
+        "employer_name: missing (expected 'Swiftline Courier Services Inc.')",
+        "date_of_injury: missing (expected '2026-07-22')",
+        "provider_name: missing (expected 'Lakeport Urgent Care')",
+        "provider_npi: missing (expected '1234567893')",
+        "date_of_service: missing (expected '2026-07-22')",
+        "invoice_number: missing (expected 'LUC-26-07740')",
+        "total_charge: missing (expected '277.00')"
+      ],
+      "output_tokens": 523
+    },
+    {
+      "doc_id": "c5-wage-truncated",
+      "scenario": "Truncated wage statement (cut off mid-transmission)",
+      "seconds": 41.71,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "raised_exceptions": [
+        "MISSING_REQUIRED_FIELD"
+      ],
+      "errors": [
+        "claim_number: missing (expected 'WC-2026-004299')",
+        "claimant_name: missing (expected 'Andre Batiste')",
+        "employer_name: missing (expected 'Swiftline Courier Services Inc.')",
+        "date_of_injury: missing (expected '2026-07-22')",
+        "line_items: matched 0/0, extra 2"
+      ],
+      "output_tokens": 486
+    },
+    {
+      "doc_id": "x-empty",
+      "scenario": "Empty upload",
+      "seconds": 0.01,
+      "attempts": 0,
+      "first_attempt_valid": false,
+      "extraction_ok": false,
+      "expected_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "raised_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "x-garbled",
+      "scenario": "Garbled scan / encoding failure",
+      "seconds": 0.01,
+      "attempts": 0,
+      "first_attempt_valid": false,
+      "extraction_ok": false,
+      "expected_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "raised_exceptions": [
+        "UNREADABLE_DOCUMENT"
+      ],
+      "errors": [],
+      "output_tokens": 0
+    },
+    {
+      "doc_id": "x-unrelated",
+      "scenario": "Unrelated document sent to the claims inbox",
+      "seconds": 18.2,
+      "attempts": 1,
+      "first_attempt_valid": true,
+      "extraction_ok": true,
+      "expected_exceptions": [
+        "UNSUPPORTED_DOCUMENT_TYPE"
+      ],
+      "raised_exceptions": [
+        "UNSUPPORTED_DOCUMENT_TYPE"
+      ],
+      "errors": [],
+      "output_tokens": 203
+    }
+  ]
+}

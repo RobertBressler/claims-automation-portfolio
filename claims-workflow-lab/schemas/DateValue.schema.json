@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "description": "A normalised date that never claims more precision than the source gave.",
+  "properties": {
+    "precision": {
+      "enum": [
+        "day",
+        "month",
+        "year",
+        "no_year",
+        "relative_unresolved"
+      ],
+      "title": "Precision",
+      "type": "string"
+    },
+    "raw": {
+      "description": "Exactly what the source said",
+      "title": "Raw",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "ISO date, truncated to the stated precision (2026-11-03, 2026-11 or 2026). None when unresolved.",
+      "title": "Value"
+    }
+  },
+  "required": [
+    "precision",
+    "raw"
+  ],
+  "title": "DateValue",
+  "type": "object"
+}

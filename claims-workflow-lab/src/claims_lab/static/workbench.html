@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff workbench (synthetic demo) - Claims Workflow Lab</title><link rel="stylesheet" href="/static/app.css"></head><body>
+<div class="synthetic" role="note">SYNTHETIC DEMO &mdash; fictional claims, simulated carrier formats, simulated policy and claims-system APIs. No decisions are made here.</div>
+<header class="top"><h1>Intake &amp; exception workbench &mdash; staff view</h1><span class="sp"></span>
+<span id="whoami"></span><button id="signout" class="hidden">Sign out</button><a href="/">Home</a><a href="/interview" target="_blank" rel="noopener">Caller demo</a></header>
+<main>
+<div id="error" class="msg error hidden" role="alert" tabindex="-1"></div>
+<div id="notice" class="msg ok hidden" role="status"></div>
+
+<section class="card" id="login-card" aria-labelledby="login-h" style="max-width:460px"><h2 id="login-h">Local reviewer sign-in (demo)</h2>
+<form id="login-form"><label for="reviewer">Reviewer</label><select id="reviewer"></select>
+<label for="pin">Demo PIN</label><input id="pin" type="password" autocomplete="off">
+<div id="login-error" class="msg error hidden" role="alert"></div>
+<div class="row" style="margin-top:12px"><button class="primary" id="login-btn">Sign in</button></div>
+<p class="muted small">Fictional reviewers. Demo PINs are in <span class="mono">config/reviewers.demo.yaml</span> (sign in as <span class="mono">r.alvarez</span> with the full PIN <span class="mono">demo-1234</span>, including "demo-"). Every review action is recorded under the signed-in reviewer and enforced by the server.</p></form></section>
+
+<div class="grid hidden" id="app">
+<div>
+<section class="card" aria-labelledby="q-h"><div class="row"><h2 id="q-h" style="margin:0">Claims queue</h2><span class="sp"></span><button id="new-report">New report</button></div>
+<ul class="queue" id="queue" style="margin-top:10px"></ul></section>
+<section class="card" aria-labelledby="h-h"><h2 id="h-h">Handoff queue</h2><ul class="queue" id="handoffs"></ul>
+<p class="muted small">Local text handoffs from the caller demo. Not a telephone transfer.</p></section>
+<section class="card"><h2>Demo controls</h2><button id="sim-open">Simulator fault injection</button>
+<p class="muted small">Make the simulated policy or claims-system API fail to see retries, lost responses and recovery.</p></section>
+</div>
+<div id="detail" aria-live="polite"><div class="card"><p class="muted">Select a claim or a handoff.</p></div></div>
+</div>
+</main>
+
+<dialog id="note-dialog" aria-labelledby="note-title"><form method="dialog" id="note-form"><h3 id="note-title" style="margin-top:0"></h3>
+<div id="note-extra"></div><label for="note-text">Note (required, kept in the audit trail)</label><textarea id="note-text" rows="3" style="width:100%" required minlength="3"></textarea>
+<div id="note-error" class="msg error hidden" role="alert"></div>
+<div class="row" style="margin-top:12px"><span class="sp"></span><button type="button" id="note-cancel">Cancel</button><button class="primary" id="note-ok" value="ok">Save</button></div></form></dialog>
+
+<dialog id="report-dialog" aria-labelledby="report-title"><h3 id="report-title" style="margin-top:0">New fictional report</h3>
+<div class="row" role="tablist"><button id="tab-form" role="tab">Form</button><button id="tab-a" role="tab">SIM-CARRIER-A JSON</button><button id="tab-b" role="tab">SIM-CARRIER-B JSON</button></div>
+<form id="report-form" class="cols" style="margin-top:8px"></form>
+<div id="report-json" class="hidden"><p class="muted small" id="report-json-note"></p><label for="report-text">Payload</label><textarea id="report-text" rows="14" style="width:100%" class="mono"></textarea></div>
+<label for="report-attach">Attach to existing claim (optional claim id)</label><input id="report-attach" placeholder="CLM-..." autocomplete="off">
+<div id="report-error" class="msg error hidden" role="alert"></div>
+<div class="row" style="margin-top:12px"><span class="sp"></span><button id="report-cancel">Cancel</button><button class="primary" id="report-submit">Submit report</button></div></dialog>
+
+<dialog id="sim-dialog" aria-labelledby="sim-title"><h3 id="sim-title" style="margin-top:0">Simulator fault injection</h3>
+<div id="sim-state" class="small"></div>
+<label for="sim-policy">Simulated policy API</label><select id="sim-policy"><option value="ok">ok</option><option value="unavailable">unavailable (503)</option><option value="slow">slow (times out)</option></select>
+<label for="sim-claims">Simulated claims-system API</label><select id="sim-claims"><option value="ok">ok</option><option value="down">down (503)</option><option value="timeout">timeout (record NOT stored)</option><option value="accept_then_drop">accept, then lose the response (record IS stored)</option></select>
+<label for="sim-count">Apply the claims fault to this many requests, then recover (blank = until changed)</label><input id="sim-count" type="number" min="1" max="20" style="width:90px">
+<div id="sim-error" class="msg error hidden" role="alert"></div>
+<div class="row" style="margin-top:12px"><span class="sp"></span><button id="sim-close">Close</button><button class="primary" id="sim-apply">Apply</button></div></dialog>
+<script src="/static/workbench.js"></script></body></html>

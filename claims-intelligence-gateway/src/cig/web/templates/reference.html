@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="panel">
+  <h2>Reference material</h2>
+  <div class="callout">{{ label }}</div>
+  <form method="get" class="row"><input name="q" value="{{ q }}" placeholder="Search the fictional manual and fee schedule"><button>Search</button></form>
+  {% if q %}
+    <h3>Results for “{{ q }}”</h3>
+    {% for r in results %}<div class="ref"><strong>{{ r.section_id }}</strong> {{ r.title }}<div class="small">{{ r.body }}</div><div class="muted small">{{ r.source }}</div></div>{% else %}<p class="muted">No matching sections.</p>{% endfor %}
+  {% endif %}
+</section>
+<div class="split">
+<section class="panel"><h2>Claims Handling Manual (fictional)</h2>
+  {% for s in sections %}<div class="ref"><strong>{{ s.section_id }}</strong> {{ s.title }}<div class="small">{{ s.body }}</div></div>{% endfor %}
+</section>
+<section class="panel"><h2>Fee schedule (fictional)</h2>
+  <table class="grid small"><thead><tr><th>Code</th><th>Description</th><th>Max per unit</th></tr></thead>
+  {% for code, (desc, amt) in fees.items() %}<tr><td>{{ code }}</td><td>{{ desc }}</td><td>${{ amt }}</td></tr>{% endfor %}</table>
+</section>
+</div>
+{% endblock %}

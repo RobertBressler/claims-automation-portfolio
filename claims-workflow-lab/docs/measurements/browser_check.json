@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-11-30T21:36:07+00:00",
+  "browser": "Google Chrome (headless) via Playwright",
+  "microphone": "Chrome fake capture device fed from synthetic recordings - not a physical microphone",
+  "audio_output": "playback verified by the audio element reaching its end; audible output on speakers not verified",
+  "passed": 25,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "mic denied: readable message, no crash",
+      "passed": true,
+      "observed": "Microphone permission was denied. Allow the microphone for this site in the browser address bar and try again. You can still type your answers or send a synthetic fixture."
+    },
+    {
+      "check": "mic denied: record button stays disabled",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "mic denied: typed fallback still advances the interview",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "readable error when starting without the synthetic-data acknowledgement",
+      "passed": true,
+      "observed": "Please tick the box to confirm you will only use made-up information."
+    },
+    {
+      "check": "keyboard: Tab order name -> acknowledgement -> retention -> Start, Space ticks, Enter starts",
+      "passed": true,
+      "observed": "['ack', 'retain', 'start']"
+    },
+    {
+      "check": "synthesised prompt audio actually played to the end in the browser",
+      "passed": true,
+      "observed": "{'t': 19.624667, 'd': 19.624667, 'err': None, 'src': 'http://127.0.0.1:18741/api/v1/voice/tts/2a2888cafd5b46959b19827d6006657b.wav'}"
+    },
+    {
+      "check": "explicit microphone control: mic on only after the user enables it",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "recording control: indicator visible and button shows pressed state",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "microphone audio was transcribed by real speech recognition",
+      "passed": true,
+      "observed": "Can I talk to a real person, please?"
+    },
+    {
+      "check": "caller audio not retained by default",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "request for a person pauses the interview and requests a handoff",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "staff sign-in: wrong PIN gives a readable error beside the button",
+      "passed": true,
+      "observed": "Unknown reviewer or wrong demo PIN. The demo PIN for r.alvarez is demo-1234 (type all of it)."
+    },
+    {
+      "check": "staff view shows evidence and collected information before accepting",
+      "passed": true,
+      "observed": "HANDOFF HO-2A20AD1005\nwaiting\nreview\nOpen claim CLM-3D71E2DF4B\n\nReason: HUMAN_REQUESTED\n\nAccept handoff\nHandoff audit trail\nCHAT WITH CALLER (LOCAL TEXT CHANNEL)\n\nNo messages yet.\n\nSend\nWHY THIS WAS E"
+    },
+    {
+      "check": "staff message reaches the caller window",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "caller reply reaches the staff window (two-way local text takeover)",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "handoff shown as completed only after staff ended an active chat",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "documented staff disposition closes the escalation and the caller is told",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "readable error for invalid JSON in the report dialog",
+      "passed": true,
+      "observed": "The payload is not valid JSON: Expected property name or '}' in JSON at position 2 (line 1 column 3)"
+    },
+    {
+      "check": "claim detail shows policy lookup result, evidence and original submission",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "submit before approval is refused by the server and explained",
+      "passed": true,
+      "observed": "claim has not been approved for submission - A reviewer must approve this claim first"
+    },
+    {
+      "check": "keyboard: approval dialog opens with focus in the note field",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "approved claim delivered to the simulated claims API with a receipt and delivery history",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "keyboard: queue items are focusable buttons",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "check": "interruption: when the caller speaks during a prompt, playback stops and listening starts",
+      "passed": true,
+      "observed": "{'paused': True, 't': 0.681394, 'd': 19.624667}"
+    },
+    {
+      "check": "synthetic fixture audio goes through real recognition from the browser",
+      "passed": true,
+      "observed": "Yes."
+    }
+  ]
+}

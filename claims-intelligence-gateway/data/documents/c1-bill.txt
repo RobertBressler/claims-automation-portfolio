@@ -1,0 +1,20 @@
+HEALTH INSURANCE CLAIM FORM - ITEMIZED STATEMENT
+Billing Provider: Lakeport Urgent Care
+Billing Provider NPI: 1234567893
+Address: 77 Harbor Street, Lakeport, WM 55018
+Invoice No: LUC-26-03311
+
+Patient: Dana R. Whitfield
+Employer: Granite Ridge Distribution LLC
+Workers' Compensation Claim #: WC-2026-004117
+Date of Injury: 03/14/2026
+Payer: Harborline Mutual Insurance Company (fictional)
+
+Line  Date of Service  Code   Description                              Units  Charge
+1     03/14/2026       W1203  New patient clinic visit - basic          1      $185.00
+2     03/14/2026       W2100  Lower back X-ray                          1      $96.00
+3     03/14/2026       W8885  Anti-inflammatory injection              1      $24.00
+
+Total Charges: $305.00
+Amount Paid: $0.00
+Balance Due: $305.00

@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.id }} · Claims Intelligence Gateway{% endblock %}
+{% block body %}
+<div class="crumbs"><a href="/">Inbox</a> › {{ doc.id }}</div>
+<div class="doc-head">
+  <div>
+    <h1>{{ DOC_TYPE_LABELS.get(item.document_type, 'Document') if item else 'Document' }} <span class="muted">{{ doc.id }}</span></h1>
+    <div class="muted">{{ doc.filename }} · received {{ doc.received_at[:16].replace('T', ' ') }} UTC
+      {% if redactions.ssn or redactions.dob %} · masked before extraction: {{ redactions.ssn }} SSN, {{ redactions.dob }} date of birth{% endif %}</div>
+  </div>
+  <div>
+    {% if item %}<span class="status big s-{{ item.status }}">{{ STATUS_LABELS[item.status] }}</span>{% else %}<span class="status big s-{{ doc.status }}">{{ STATUS_LABELS.get(doc.status, doc.status) }}</span>{% endif %}
+  </div>
+</div>
+
+{% if busy %}<div class="flash">Extraction in progress{% if provider.is_live %} (a local model on CPU can take a minute or two per document){% endif %}. This page refreshes automatically.</div>{% endif %}
+
+<div class="split">
+  <section class="panel source">
+    <h2>Source document <span class="muted small">(as the model saw it · click a field to highlight its evidence)</span></h2>
+    {% if findings %}<div class="callout danger">Text addressed to an automated system was found in this document and is highlighted in red. It has no authority and was not followed.</div>{% endif %}
+    <pre class="doc" id="doc">{{ text_html | safe }}</pre>
+  </section>
+
+  <section class="panel">
+    {% if claim_file %}
+    <div class="claimbox">
+      <div><span class="muted small">Claim file (claims system)</span><br><strong>{{ claim_file.claim_number }}</strong> · {{ claim_file.claimant_name }}</div>
+      <div class="small">{{ claim_file.employer_name }} · DOI {{ claim_file.date_of_injury }} · SSN …{{ claim_file.ssn_last4 }} · Adjuster {{ claim_file.adjuster }}</div>
+    </div>
+    {% elif item and item.claim_number %}
+    <div class="claimbox bad">Claim number <strong>{{ item.claim_number }}</strong> does not match an open claim.</div>
+    {% endif %}
+
+    <h2>Exceptions {% if issues %}<span class="muted small">{{ issues|length }}</span>{% endif %}</h2>
+    {% if item and not issues %}<p class="clean-note">No exceptions. Every extracted value is supported by quoted evidence and passed the deterministic checks.</p>{% endif %}
+    <ul class="issues">
+    {% for i in issues %}
+      <li class="{{ i.severity }}">
+        <span class="badge {{ 'block' if i.severity == 'blocking' else 'warn' }}">{{ i.severity }}</span>
+        <strong>{{ i.code.replace('_', ' ').title() }}</strong> — {{ i.message }}
+        {% if i.citation %}<details><summary>Reference {{ i.citation }} (fictional manual)</summary><p class="small">{{ i.citation_text }}</p></details>{% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+
+    {% if item %}
+    <h2>Extracted fields</h2>
+    <table class="fields">
+      <thead><tr><th>Field</th><th>Value for review</th><th>Evidence</th></tr></thead>
+      <tbody>
+      {% for name, f in ex.fields.items() if f.status != 'absent' %}
+        <tr class="f-{{ f.status }}" data-key="{{ name }}">
+          <td>{{ FIELD_LABELS.get(name, name) }}</td>
+          <td>
+            {% if f.status == 'unsupported' %}<span class="withheld">withheld</span><div class="small muted">model said: “{{ f.raw }}” — {{ f.note }}</div>
+            {% else %}<strong>{{ f.value }}</strong>{% if f.status == 'corrected' %} <span class="badge corr">corrected</span>{% endif %}{% endif %}
+          </td>
+          <td class="small ev-cell">{% if f.evidence %}“{{ f.evidence }}”{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if ex.line_items %}
+    <h3>Billed lines</h3>
+    <table class="fields">
+      <thead><tr><th>Code</th><th>Date</th><th>Units</th><th>Charge</th><th></th></tr></thead>
+      {% for li in ex.line_items %}
+      <tr class="f-{{ li.status }}" data-key="line_{{ loop.index0 }}"><td>{{ li.cpt }}</td><td>{{ li.date_of_service or '—' }}</td><td>{{ li.units or '—' }}</td><td>${{ li.charge }}</td><td class="small">{{ li.note or '' }}</td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+    {% if ex.wage_period_amounts %}
+    <h3>Pay periods listed</h3>
+    <p class="small">{% for p in ex.wage_period_amounts %}{{ '$' ~ p.value if p.value else 'withheld' }}{{ ', ' if not loop.last }}{% endfor %}</p>
+    {% endif %}
+    {% if ex.missing_information %}
+    <h3>Information the document says is outstanding</h3>
+    <ul class="small">{% for m in ex.missing_information %}<li data-key="{{ m.name }}" class="f-{{ m.status }}">{{ m.value or ('withheld: ' ~ m.raw) }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if not ex.fields and not ex.line_items %}<p class="muted">No usable extraction for this document.</p>{% endif %}
+    {% endif %}
+  </section>
+</div>
+
+{% if item %}
+<div class="split">
+  <section class="panel">
+    <h2>Adjuster decision</h2>
+    {% if item.status in ('approved', 'rejected') %}
+      <p>This document was <strong>{{ STATUS_LABELS[item.status]|lower }}</strong>. Decided items are read-only.</p>
+    {% elif not user %}
+      <p class="muted">Sign in as a claims user to review this document.</p>
+    {% else %}
+    <form method="post" action="/work-items/{{ item.id }}/decide" class="stack">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="version" value="{{ item.version }}">
+      {% set hard = blocking | selectattr('code', 'in', not_approvable) | list %}
+      {% if hard %}
+        <div class="callout danger small">Cannot be approved as is: {{ hard | map(attribute='code') | join(', ') | replace('_', ' ') | lower }}. Correct the data below, request information, or reject.</div>
+      {% elif blocking %}
+        <p class="small">To accept, give a reason for each blocking exception{% if blocking | selectattr('code', 'in', ['PROMPT_INJECTION_SUSPECTED', 'MODEL_OUTPUT_SUSPICIOUS']) | list %} (security flags need a supervisor){% endif %}:</p>
+        {% for b in blocking %}
+          <label class="small">{{ b.code.replace('_', ' ').title() }}<input name="override_{{ b.code }}" placeholder="Why it is safe to post anyway"></label>
+        {% endfor %}
+      {% endif %}
+      <label class="small">Reason / note (required to reject)<input name="reason"></label>
+      <details><summary class="small">Information request text (used if you request information)</summary>
+        <textarea name="request_text" rows="6">{{ request_text }}</textarea></details>
+      <div class="row">
+        <button name="decision" value="approve" class="primary" {% if hard %}disabled{% endif %}>Accept data to claim file</button>
+        <button name="decision" value="request_info">Request information</button>
+        <button name="decision" value="reject" class="danger">Reject</button>
+      </div>
+      <p class="small muted">Accepting posts the reviewed data to the claim file only{% if item.document_type == 'medical_bill' %} and forwards the bill to bill review; it is not approval for payment{% endif %}. It does not decide compensability, authorise treatment, change reserves or pay anything.</p>
+    </form>
+    {% endif %}
+
+    {% if user and item.status not in ('approved', 'rejected') %}
+    <h3>Correct a field</h3>
+    <form method="post" action="/work-items/{{ item.id }}/correct" class="stack">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="version" value="{{ item.version }}">
+      <div class="row">
+        <select name="field">{% for name in ['claim_number','claimant_name','employer_name','date_of_injury','date_employer_notified','injury_description','body_part','provider_name','provider_npi','date_of_service','invoice_number','total_charge','average_weekly_wage','gross_wages','weeks_in_period','work_status','restrictions','effective_date','next_evaluation_date'] %}<option value="{{ name }}">{{ FIELD_LABELS[name] }}</option>{% endfor %}</select>
+        <input name="value" placeholder="Corrected value">
+      </div>
+      <input name="reason" placeholder="Reason / source of the correction (required)">
+      <button>Save correction and re-validate</button>
+    </form>
+    <form method="post" action="/documents/{{ doc.id }}/reprocess" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Re-run extraction</button></form>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Claims system posting</h2>
+    {% if post %}
+      <p><span class="status s-{{ post.status }}">{{ post.status }}</span> · attempts {{ post.attempts }}{% if post.transaction_id %} · transaction <strong>{{ post.transaction_id }}</strong>{% endif %}</p>
+      {% if post.last_error %}<p class="small bad-text">Last error: {{ post.last_error }}</p>{% endif %}
+      <p class="small muted">Idempotency key {{ post.idempotency_key[:16] }}… · <a href="/transactions">all postings</a></p>
+    {% else %}<p class="muted small">Nothing is sent until an adjuster accepts the document.</p>{% endif %}
+
+    <h2>Model run</h2>
+    {% if ext_row %}
+      <p class="small">{{ 'Live model' if ext_row.is_live else 'MOCK (not a model)' }} · {{ ext_row.model }} · {{ attempts|length }} attempt{{ 's' if attempts|length != 1 }}{% if attempts and attempts[-1].latency_ms %} · {{ (attempts | sum(attribute='latency_ms') / 1000) | round(1) }} s{% endif %}{% if ext_row.error %} · <span class="bad-text">{{ ext_row.error }}</span>{% endif %}</p>
+      {% for a in attempts %}<details><summary class="small">Attempt {{ a.number }}: {{ 'accepted' if a.ok else 'rejected — ' ~ a.error }}</summary><pre class="raw">{{ a.raw }}</pre></details>{% endfor %}
+    {% endif %}
+
+    <h2>Reference search</h2>
+    <form method="get" class="row"><input name="q" value="{{ q }}" placeholder="e.g. duplicate bill, date of injury"><button>Search</button></form>
+    {% for r in refs %}<div class="ref"><strong>{{ r.section_id }}</strong> {{ r.title }}<div class="small">{{ r.body }}</div><div class="muted small">{{ r.source }}</div></div>{% endfor %}
+
+    <h2>History</h2>
+    <ul class="trail small">
+      {% for t in trail %}<li><span class="muted">{{ t.at[5:16].replace('T', ' ') }}</span> <strong>{{ t.actor }}</strong> {{ t.action }}</li>{% endfor %}
+      {% for c in corrections %}<li><span class="muted">{{ c.created_at[5:16].replace('T', ' ') }}</span> <strong>{{ c.actor }}</strong> corrected {{ FIELD_LABELS.get(c.field, c.field) }}: {{ c.old_value }} → {{ c.new_value }} ({{ c.reason }})</li>{% endfor %}
+      {% for d in decisions %}{% if d.request_text %}<li><strong>{{ d.actor }}</strong> information request:<pre class="raw">{{ d.request_text }}</pre></li>{% endif %}{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endif %}
+{% endblock %}

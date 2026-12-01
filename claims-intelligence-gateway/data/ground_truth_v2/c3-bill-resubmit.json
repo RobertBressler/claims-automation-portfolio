@@ -1,0 +1,45 @@
+{
+  "document_type": "medical_bill",
+  "claim_number": "WC-2026-004203",
+  "claimant_name": "Tomas Lindqvist",
+  "claimant_ssn_last4": null,
+  "employer_name": "Cobalt Peak Roofing Co.",
+  "date_of_injury": "2026-05-19",
+  "injury_description": null,
+  "body_part": null,
+  "date_employer_notified": null,
+  "provider_name": "Westmark Orthopedic Associates",
+  "provider_npi": "2345678918",
+  "date_of_service": "2026-05-20",
+  "invoice_number": "WOA-120577",
+  "line_items": [
+    {
+      "cpt": "W1204",
+      "date_of_service": "2026-05-20",
+      "units": null,
+      "charge": "265.00"
+    },
+    {
+      "cpt": "W5600",
+      "date_of_service": "2026-05-20",
+      "units": null,
+      "charge": "640.00"
+    },
+    {
+      "cpt": "W5075",
+      "date_of_service": "2026-05-20",
+      "units": null,
+      "charge": "145.00"
+    }
+  ],
+  "total_charge": "1050.00",
+  "average_weekly_wage": null,
+  "gross_wages": null,
+  "weeks_in_period": null,
+  "wage_period_amounts": [],
+  "work_status": null,
+  "restrictions": null,
+  "effective_date": null,
+  "next_evaluation_date": null,
+  "missing_information": []
+}

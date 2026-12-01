@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "confirm": {
+      "const": true,
+      "description": "Must be literally true: approval is an explicit act",
+      "title": "Confirm",
+      "type": "boolean"
+    },
+    "note": {
+      "minLength": 3,
+      "title": "Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "confirm",
+    "note"
+  ],
+  "title": "Approval",
+  "type": "object"
+}

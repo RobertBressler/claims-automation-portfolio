@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claims Workflow Lab</title><link rel="stylesheet" href="/static/app.css"></head><body>
+<div class="synthetic" role="note">SYNTHETIC DEMO &mdash; fictional claims only. Do not enter real personal, medical or claim information.</div>
+<header class="top"><h1>Claims Workflow Lab</h1></header>
+<main>
+<div class="card"><h2>What this is</h2>
+<p>A portfolio demonstration of two connected workers' compensation intake workflows that share one versioned JSON contract. Everything runs on this machine. The "carrier formats", the "policy API" and the "claims system" are simulators written for this demo.</p>
+<p class="muted">It makes no coverage, compensability, benefit or medical decisions. Routing labels such as "potentially medical-only &mdash; pending review" are intake paths for a person to review, not classifications.</p></div>
+<div class="cols">
+<div class="card"><h2>Workflow A</h2><h3><a href="/workbench">Intake &amp; exception workbench (staff view)</a></h3>
+<p>Claims queue, evidence, conflicts, missing information, reviewer corrections, server-enforced approval, delivery to the simulated claims system, and the staff side of human handoffs.</p>
+<p class="small muted">Demo sign-in: <span class="mono">r.alvarez</span> / <span class="mono">demo-1234</span></p></div>
+<div class="card"><h2>Workflow B</h2><h3><a href="/interview">Voice interview (caller view)</a></h3>
+<p>A bounded spoken interview using local speech-to-text and text-to-speech. Open it in a second window next to the workbench to try a staff takeover.</p></div>
+</div>
+<div class="card"><h2>Reference</h2>
+<p><a href="/docs">API documentation (OpenAPI)</a> &middot; <a href="/api/v1/rules">Escalation rules in force (JSON)</a> &middot; <a href="/api/v1/health">Health</a></p></div>
+</main></body></html>

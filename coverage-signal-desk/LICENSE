@@ -1,0 +1,26 @@
+Claims Technology Portfolio - Evaluation Licence
+
+Copyright (c) 2026 Robert Bressler. All rights reserved except as stated below.
+
+1. Permission. You may download, copy, install, run, inspect and modify the contents of this
+repository - source code, documentation, synthetic sample data and documents, screenshots, audio
+fixtures and evaluation records (together, "the software") - on systems you control, free of
+charge, solely to evaluate the author's work - including as part of a hiring, interview or
+technical-assessment process. You may share it within your own organisation with people taking
+part in that evaluation, and you may quote short excerpts in your evaluation notes.
+
+2. Restrictions. Without the author's prior written permission you may not: use the software or
+any part of it in a product, service or production system; use it to process real claims or
+personal data; distribute, sublicense, sell or publish the software or modified versions of it
+outside your organisation, including as container images; or remove this notice.
+
+3. Third-party components. Packages installed by the dependency files, and operating-system and
+runtime components contained in container images, belong to their own authors and are licensed
+under their own terms (see THIRD_PARTY_NOTICES.md in the repository root). Sections 1 and 2 apply
+only to the author's own work; nothing in this licence limits rights you have under those
+third-party licences.
+
+4. No warranty. The software is provided "as is", without warranty of any kind, express or
+implied. To the extent permitted by law, the author is not liable for any claim, damages or other
+liability arising from its use. All data in this repository is synthetic; nothing here is
+insurance, legal or medical advice.

@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice interview (synthetic demo) - Claims Workflow Lab</title><link rel="stylesheet" href="/static/app.css"></head><body>
+<div class="synthetic" role="note">SYNTHETIC DEMO &mdash; this is not a real claim line. Do not share real personal or medical information. In an emergency call 911.</div>
+<header class="top"><h1>Voice interview &mdash; caller view</h1><span class="sp"></span><a href="/">Home</a><a href="/workbench" target="_blank" rel="noopener">Staff workbench</a></header>
+<main>
+<div id="error" class="msg error hidden" role="alert" tabindex="-1"></div>
+<div id="speech-off" class="msg warn hidden" role="status"></div>
+<div id="emergency" class="emergency hidden" role="alert" aria-live="assertive"></div>
+
+<section class="card" id="start-card" aria-labelledby="start-h"><h2 id="start-h">Start a synthetic interview</h2>
+<label for="name">Fictional caller name</label><input id="name" value="Dana Sample" maxlength="80" autocomplete="off">
+<div style="margin-top:10px">
+<label class="inline"><input type="checkbox" id="ack"> I understand this is a demo and I will only use made-up information.</label><br>
+<label class="inline"><input type="checkbox" id="retain"> Keep my test recordings on this computer (off by default; synthetic test audio only).</label>
+</div>
+<div class="row" style="margin-top:12px"><button id="start" class="primary big">Start interview</button>
+<span class="muted small">Audio is transcribed on this machine and discarded unless you tick the box above.</span></div></section>
+
+<section class="card hidden" id="talk-card" aria-labelledby="talk-h"><h2 id="talk-h">Conversation</h2>
+<div id="status" class="msg info" role="status" aria-live="polite">Starting&hellip;</div>
+<div id="transcript" class="transcript" aria-live="polite" aria-label="Conversation transcript" tabindex="0"></div>
+
+<h3>Speak</h3>
+<div class="row">
+<button id="enable-mic">Turn microphone on</button>
+<button id="record" class="primary big" disabled aria-pressed="false">Start recording</button>
+<button id="stop-playback" disabled>Stop the voice (interrupt)</button>
+<button id="replay">Play prompt again</button>
+<span id="mic-state" class="muted small" role="status">Microphone is off.</span>
+<span class="meter" aria-hidden="true"><div id="meter"></div></span>
+<span id="rec-flag" class="rec hidden" role="status">&#9679; Recording</span>
+</div>
+<div class="row" style="margin-top:8px">
+<label class="inline"><input type="checkbox" id="auto-listen" checked> Listen automatically after each prompt</label>
+<label class="inline"><input type="checkbox" id="barge-in" checked> Let me interrupt the voice by speaking (headphones recommended)</label>
+</div>
+
+<h3>Or type (development fallback &mdash; does not use speech recognition)</h3>
+<form id="text-form" class="row"><label for="text-input" class="hidden">Typed answer</label>
+<input id="text-input" style="flex:1;min-width:240px" placeholder="Type an answer and press Enter" autocomplete="off"><button id="text-send">Send text</button></form>
+
+<h3>Or send a synthetic audio fixture</h3>
+<div class="row"><label for="fixture-select" class="hidden">Synthetic fixture</label>
+<select id="fixture-select" style="flex:1;min-width:240px"></select><button id="fixture-send">Play &amp; send fixture</button></div>
+<p class="muted small">Fixtures are computer-generated speech (Kokoro TTS) committed with the project. They go through the same speech-recognition path as the microphone.</p>
+</section>
+
+<section class="card hidden" id="chat-card" aria-labelledby="chat-h"><h2 id="chat-h">Staff chat (local text channel)</h2>
+<div id="handoff-status" class="msg info" role="status" aria-live="polite"></div>
+<div id="chat" class="transcript" aria-live="polite" aria-label="Chat with staff" tabindex="0"></div>
+<form id="chat-form" class="row" style="margin-top:8px"><label for="chat-input" class="hidden">Message to staff</label>
+<input id="chat-input" style="flex:1" placeholder="Message to the staff member" disabled autocomplete="off"><button id="chat-send" disabled>Send</button></form>
+<p class="muted small">This is a text chat between two browser windows on this machine. It is not a telephone transfer.</p></section>
+
+<section class="card hidden" id="inspect-card"><h2>Demo inspector</h2>
+<p class="small muted">What the shared JSON contract carried for the last turn. Audio itself is never in this JSON.</p>
+<div id="inspect-summary" class="small"></div>
+<details><summary>Last event sent to the server</summary><pre id="inspect-event"></pre></details>
+<details><summary>Last result (routing + next action)</summary><pre id="inspect-result"></pre></details></section>
+<audio id="player" preload="auto"></audio><audio id="fixture-player" preload="auto"></audio>
+</main><script src="/static/interview.js"></script></body></html>
